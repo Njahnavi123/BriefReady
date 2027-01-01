@@ -12,6 +12,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { RobotBuddy } from '@/components/RobotBuddy';
 import { api } from '@/lib/api';
 import { Badge, Button, Textarea } from '@/components/ui/primitives';
 import { cn } from '@/lib/utils';
@@ -133,6 +134,8 @@ export function MentorDrawer() {
     <div className="no-print">
       {/* Floating launcher button */}
       {!open && (
+        <>
+          <RobotBuddy onClick={() => setOpen(true)} />
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -142,6 +145,7 @@ export function MentorDrawer() {
           <Sparkles className="h-4 w-4" />
           <span>BriefReady Mentor</span>
         </button>
+        </>
       )}
 
       {/* Slide-over drawer */}
