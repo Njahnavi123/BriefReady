@@ -64,7 +64,7 @@ export default function ProjectsPage() {
           <h1 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
             Projects
           </h1>
-          <p className="mt-1 text-sm text-[#94A3B8]">
+          <p className="mt-1 text-sm text-[#9DBBC0]">
             Review analyzed requests, risk levels, and editable briefs.
           </p>
         </div>
@@ -101,7 +101,7 @@ export default function ProjectsPage() {
           <h2 className="mt-4 text-base font-semibold text-[#F8FAFC]">
             No projects yet
           </h2>
-          <p className="mt-1 max-w-sm text-sm text-[#94A3B8]">
+          <p className="mt-1 max-w-sm text-sm text-[#9DBBC0]">
             Paste a client request to analyze what is confirmed, unclear, or missing before you start building.
           </p>
           <div className="mt-6">
@@ -137,7 +137,7 @@ export default function ProjectsPage() {
                       <h2 className="truncate text-[15px] font-semibold text-[#F8FAFC] transition-colors group-hover:text-indigo-300">
                         {project.name}
                       </h2>
-                      <div className="mt-1 flex items-center gap-1.5 text-xs text-[#94A3B8]">
+                      <div className="mt-1 flex items-center gap-1.5 text-xs text-[#9DBBC0]">
                         <User className="h-3.5 w-3.5 shrink-0 text-slate-500" />
                         <span className="truncate">
                           {project.client || 'No client specified'}
@@ -156,9 +156,9 @@ export default function ProjectsPage() {
                     </button>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0B1220] px-3.5 py-3">
+                  <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#082026] px-3.5 py-3">
                     <div>
-                      <span className="text-[11px] font-medium uppercase tracking-wider text-[#94A3B8]">
+                      <span className="text-[11px] font-medium uppercase tracking-wider text-[#9DBBC0]">
                         Risk level
                       </span>
                       <div className="mt-1">
@@ -170,7 +170,7 @@ export default function ProjectsPage() {
                     </div>
 
                     <div className="flex items-center gap-2.5">
-                      <span className="text-[11px] font-medium uppercase tracking-wider text-[#94A3B8]">
+                      <span className="text-[11px] font-medium uppercase tracking-wider text-[#9DBBC0]">
                         Confidence
                       </span>
                       <ConfidenceRing value={confidence} size={46} strokeWidth={5} />
@@ -178,7 +178,7 @@ export default function ProjectsPage() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-800/80 pt-3.5 text-xs text-[#94A3B8]">
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-800/80 pt-3.5 text-xs text-[#9DBBC0]">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className="inline-flex items-center gap-1">
                       <Calendar className="h-3.5 w-3.5 text-slate-500" />

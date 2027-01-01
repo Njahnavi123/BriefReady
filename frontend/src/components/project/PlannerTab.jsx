@@ -77,10 +77,10 @@ export default function PlannerTab({ projectId }) {
   if (loading) {
     return (
       <div className="space-y-4">
-        <Card className="h-24 animate-pulse motion-reduce:animate-none bg-[#111827]/70" />
+        <Card className="h-24 animate-pulse motion-reduce:animate-none bg-[#0C252C]/70" />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
-            <Card key={i} className="h-28 animate-pulse motion-reduce:animate-none bg-[#111827]/70" />
+            <Card key={i} className="h-28 animate-pulse motion-reduce:animate-none bg-[#0C252C]/70" />
           ))}
         </div>
       </div>
@@ -107,7 +107,7 @@ export default function PlannerTab({ projectId }) {
                 Recommendations, not requirements
               </Badge>
             </div>
-            <p className="text-xs leading-relaxed text-[#94A3B8]">
+            <p className="text-xs leading-relaxed text-[#9DBBC0]">
               Suggested stack, modules, timeline, and delivery risks derived from the current brief.
             </p>
           </div>
@@ -158,7 +158,7 @@ export default function PlannerTab({ projectId }) {
           <h3 className="mt-4 text-base font-semibold text-[#F8FAFC]">
             No plan generated yet
           </h3>
-          <p className="mt-1 max-w-md text-sm text-[#94A3B8]">
+          <p className="mt-1 max-w-md text-sm text-[#9DBBC0]">
             Generate a starting technical plan with recommended stack, modules, timeline, and risks. All items are clearly labelled as recommendations, not requirements.
           </p>
           <div className="mt-6">
@@ -179,7 +179,7 @@ export default function PlannerTab({ projectId }) {
                   Suggested tech stack
                 </h3>
               </div>
-              <span className="text-[11px] font-medium text-[#94A3B8]">
+              <span className="text-[11px] font-medium text-[#9DBBC0]">
                 Recommendations, not requirements
               </span>
             </div>
@@ -220,7 +220,7 @@ export default function PlannerTab({ projectId }) {
             </div>
 
             {modules.length === 0 ? (
-              <Card className="p-5 text-sm text-[#94A3B8]">
+              <Card className="p-5 text-sm text-[#9DBBC0]">
                 No modules suggested.
               </Card>
             ) : (
@@ -237,7 +237,7 @@ export default function PlannerTab({ projectId }) {
                         </Badge>
                       )}
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#9DBBC0]">
                       {mod.description}
                     </p>
                   </Card>
@@ -256,7 +256,7 @@ export default function PlannerTab({ projectId }) {
             </div>
 
             {timeline.length === 0 ? (
-              <Card className="p-5 text-sm text-[#94A3B8]">
+              <Card className="p-5 text-sm text-[#9DBBC0]">
                 No timeline phases suggested.
               </Card>
             ) : (
@@ -264,7 +264,7 @@ export default function PlannerTab({ projectId }) {
                 {timeline.map((phase, idx) => (
                   <Card
                     key={idx}
-                    className="flex flex-col border-t-[3px] border-t-[#6366F1] p-5"
+                    className="flex flex-col border-t-[3px] border-t-[#0F7F8A] p-5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-semibold tabular-nums text-indigo-300">
@@ -282,7 +282,7 @@ export default function PlannerTab({ projectId }) {
                         {phase.deliverables.map((d, dIdx) => (
                           <li
                             key={dIdx}
-                            className="flex items-start gap-2 text-xs leading-relaxed text-[#94A3B8]"
+                            className="flex items-start gap-2 text-xs leading-relaxed text-[#9DBBC0]"
                           >
                             <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-400" />
                             <span>{d}</span>
@@ -306,7 +306,7 @@ export default function PlannerTab({ projectId }) {
             </div>
 
             {risks.length === 0 ? (
-              <Card className="p-5 text-sm text-[#94A3B8]">
+              <Card className="p-5 text-sm text-[#9DBBC0]">
                 No planning risks listed.
               </Card>
             ) : (

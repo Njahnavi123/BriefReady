@@ -96,7 +96,7 @@ export default function QuestionsTab({ project, onRefreshed }) {
       {/* Questions list */}
       <div className="space-y-5 lg:col-span-7">
         <Card className="overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-[#0D1322] px-5 py-4 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-[#0A2228] px-5 py-4 sm:px-6">
             <div className="flex items-center gap-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-indigo-500/35 bg-indigo-500/15 text-indigo-300">
                 <MessageSquareQuote className="h-4 w-4" />
@@ -105,7 +105,7 @@ export default function QuestionsTab({ project, onRefreshed }) {
                 <h2 className="text-base font-semibold text-[#F8FAFC]">
                   Clarification questions
                 </h2>
-                <p className="mt-0.5 text-xs text-[#94A3B8]">
+                <p className="mt-0.5 text-xs text-[#9DBBC0]">
                   Ordered by priority to resolve the biggest unknowns first.
                 </p>
               </div>
@@ -133,12 +133,12 @@ export default function QuestionsTab({ project, onRefreshed }) {
 
           <div className="p-5 sm:p-6">
             {sortedQuestions.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-[#0B1220]/70 px-4 py-10 text-center">
+              <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-[#082026]/70 px-4 py-10 text-center">
                 <HelpCircle className="h-6 w-6 text-slate-500" />
                 <p className="mt-2 text-sm font-medium text-slate-200">
                   No follow-up questions generated
                 </p>
-                <p className="mt-1 text-xs text-[#94A3B8]">
+                <p className="mt-1 text-xs text-[#9DBBC0]">
                   Your project requirements look clear for now.
                 </p>
               </div>
@@ -149,7 +149,7 @@ export default function QuestionsTab({ project, onRefreshed }) {
                   return (
                     <li
                       key={idx}
-                      className="rounded-xl border border-slate-800 bg-[#0B1220] p-4 transition-colors hover:border-slate-700"
+                      className="rounded-xl border border-slate-800 bg-[#082026] p-4 transition-colors hover:border-slate-700"
                     >
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-md border border-indigo-500/35 bg-indigo-500/15 px-1.5 text-[11px] font-semibold tabular-nums text-indigo-300">
@@ -190,7 +190,7 @@ export default function QuestionsTab({ project, onRefreshed }) {
         )}
 
         <Card className="overflow-hidden">
-          <div className="flex items-center justify-between gap-2 border-b border-slate-800 bg-[#0D1322] px-5 py-3.5 sm:px-6">
+          <div className="flex items-center justify-between gap-2 border-b border-slate-800 bg-[#0A2228] px-5 py-3.5 sm:px-6">
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-500/35 bg-teal-500/15 text-teal-300">
                 <MessageSquarePlus className="h-4 w-4" />
@@ -205,7 +205,7 @@ export default function QuestionsTab({ project, onRefreshed }) {
           </div>
 
           <div className="p-5 sm:p-6">
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#9DBBC0]">
               Paste the client&apos;s answers to re-run analysis. Manual edits you saved in the Brief tab are kept intact.
             </p>
 
@@ -228,7 +228,7 @@ export default function QuestionsTab({ project, onRefreshed }) {
                   disabled={submitting || limitReached}
                   className="min-h-[120px] leading-relaxed"
                 />
-                <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+                <div className="flex items-center justify-between text-xs text-[#9DBBC0]">
                   <span>
                     {limitReached
                       ? 'Reply limit reached (max 5).'
@@ -269,7 +269,7 @@ export default function QuestionsTab({ project, onRefreshed }) {
 
         {/* Earlier replies */}
         <Card className="overflow-hidden">
-          <div className="flex items-center gap-2.5 border-b border-slate-800 bg-[#0D1322] px-5 py-3.5 sm:px-6">
+          <div className="flex items-center gap-2.5 border-b border-slate-800 bg-[#0A2228] px-5 py-3.5 sm:px-6">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-indigo-500/35 bg-indigo-500/15 text-indigo-300">
               <History className="h-4 w-4" />
             </div>
@@ -280,7 +280,7 @@ export default function QuestionsTab({ project, onRefreshed }) {
 
           <div className="p-5 sm:p-6">
             {replies.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-slate-700 bg-[#0B1220]/70 px-4 py-5 text-center text-xs text-[#94A3B8]">
+              <p className="rounded-xl border border-dashed border-slate-700 bg-[#082026]/70 px-4 py-5 text-center text-xs text-[#9DBBC0]">
                 No client replies added yet.
               </p>
             ) : (

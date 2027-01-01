@@ -22,7 +22,7 @@ export function ConfidenceRing({ value = 0, size = 96, strokeWidth = 8, classNam
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#1F2937"
+          stroke="#1D434C"
           strokeWidth={strokeWidth}
         />
         <circle
@@ -48,7 +48,7 @@ export function ConfidenceRing({ value = 0, size = 96, strokeWidth = 8, classNam
           {clamped}%
         </span>
         {size >= 84 && (
-          <span className="mt-1 text-[10px] font-medium uppercase tracking-wider text-[#94A3B8]">
+          <span className="mt-1 text-[10px] font-medium uppercase tracking-wider text-[#9DBBC0]">
             Confidence
           </span>
         )}

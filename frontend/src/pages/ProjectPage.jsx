@@ -100,10 +100,10 @@ export default function ProjectPage() {
         <div className="h-8 w-1/3 animate-pulse motion-reduce:animate-none rounded-lg bg-slate-800" />
         <div className="h-10 w-80 animate-pulse motion-reduce:animate-none rounded-lg bg-slate-800" />
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <Card className="h-40 animate-pulse motion-reduce:animate-none bg-[#111827]/70 lg:col-span-4 shadow-none" />
-          <Card className="h-40 animate-pulse motion-reduce:animate-none bg-[#111827]/70 lg:col-span-8 shadow-none" />
+          <Card className="h-40 animate-pulse motion-reduce:animate-none bg-[#0C252C]/70 lg:col-span-4 shadow-none" />
+          <Card className="h-40 animate-pulse motion-reduce:animate-none bg-[#0C252C]/70 lg:col-span-8 shadow-none" />
         </div>
-        <Card className="h-48 animate-pulse motion-reduce:animate-none bg-[#111827]/70 shadow-none" />
+        <Card className="h-48 animate-pulse motion-reduce:animate-none bg-[#0C252C]/70 shadow-none" />
       </div>
     );
   }
@@ -113,7 +113,7 @@ export default function ProjectPage() {
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <Link
           to="/projects"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#9DBBC0] hover:text-[#F8FAFC]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to projects
@@ -137,7 +137,7 @@ export default function ProjectPage() {
       {/* Breadcrumb */}
       <Link
         to="/projects"
-        className="no-print inline-flex items-center gap-1.5 text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
+        className="no-print inline-flex items-center gap-1.5 text-sm font-medium text-[#9DBBC0] transition-colors hover:text-[#F8FAFC]"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to projects
@@ -149,7 +149,7 @@ export default function ProjectPage() {
           <h1 className="truncate text-2xl font-semibold tracking-tight text-[#F8FAFC] sm:text-[26px]">
             {project.name}
           </h1>
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#94A3B8]">
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#9DBBC0]">
             <span className="inline-flex items-center gap-1.5">
               <User className="h-3.5 w-3.5 text-slate-500" />
               {project.client || 'No client specified'}
@@ -196,7 +196,7 @@ export default function ProjectPage() {
                 'relative inline-flex items-center gap-2 whitespace-nowrap px-4 py-3 text-sm font-medium transition-colors',
                 active
                   ? 'text-[#F8FAFC]'
-                  : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                  : 'text-[#9DBBC0] hover:text-[#F8FAFC]'
               )}
             >
               <Icon className={cn('h-4 w-4', active ? 'text-indigo-400' : 'text-slate-500')} />
@@ -213,14 +213,14 @@ export default function ProjectPage() {
                     'rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums leading-none',
                     active
                       ? 'bg-indigo-500/20 text-indigo-300'
-                      : 'bg-slate-800 text-[#94A3B8]'
+                      : 'bg-slate-800 text-[#9DBBC0]'
                   )}
                 >
                   {questionCount}
                 </span>
               )}
               {active && (
-                <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#6366F1]" />
+                <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#0F7F8A]" />
               )}
             </button>
           );

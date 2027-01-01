@@ -93,7 +93,7 @@ export default function VersionHistoryTab({ projectId, refreshKey, onRestored })
     return (
       <div className="space-y-4">
         {[0, 1, 2].map((i) => (
-          <Card key={i} className="h-24 animate-pulse motion-reduce:animate-none bg-[#111827]/70" />
+          <Card key={i} className="h-24 animate-pulse motion-reduce:animate-none bg-[#0C252C]/70" />
         ))}
       </div>
     );
@@ -112,7 +112,7 @@ export default function VersionHistoryTab({ projectId, refreshKey, onRestored })
         <h3 className="mt-4 text-base font-semibold text-[#F8FAFC]">
           No versions recorded yet
         </h3>
-        <p className="mt-1 max-w-sm text-sm text-[#94A3B8]">
+        <p className="mt-1 max-w-sm text-sm text-[#9DBBC0]">
           Changes saved to your brief or updated via client replies will appear in this timeline.
         </p>
       </Card>
@@ -129,7 +129,7 @@ export default function VersionHistoryTab({ projectId, refreshKey, onRestored })
           <h2 className="text-base font-semibold text-[#F8FAFC]">
             Version history
           </h2>
-          <p className="text-xs text-[#94A3B8]">
+          <p className="text-xs text-[#9DBBC0]">
             Newest first. Expand any snapshot to inspect the brief and highlighted changes.
           </p>
         </div>
@@ -149,8 +149,8 @@ export default function VersionHistoryTab({ projectId, refreshKey, onRestored })
               {/* Timeline dot */}
               <span
                 className={cn(
-                  'absolute -left-[31px] top-5 h-3 w-3 rounded-full border-2 border-[#090D16]',
-                  isLatest ? 'bg-[#6366F1]' : 'bg-slate-600'
+                  'absolute -left-[31px] top-5 h-3 w-3 rounded-full border-2 border-[#06181D]',
+                  isLatest ? 'bg-[#0F7F8A]' : 'bg-slate-600'
                 )}
                 aria-hidden="true"
               />
@@ -175,7 +175,7 @@ export default function VersionHistoryTab({ projectId, refreshKey, onRestored })
                           {changes.length} {changes.length === 1 ? 'change' : 'changes'}
                         </Badge>
                       )}
-                      <span className="inline-flex items-center gap-1 text-xs text-[#94A3B8]">
+                      <span className="inline-flex items-center gap-1 text-xs text-[#9DBBC0]">
                         <Clock className="h-3.5 w-3.5 text-slate-500" />
                         {formatDateTime(version.created_at)}
                       </span>
@@ -222,7 +222,7 @@ export default function VersionHistoryTab({ projectId, refreshKey, onRestored })
 
                 {/* Changes diff summary (always shown compactly if expanded, or preview when collapsed) */}
                 {expanded && (
-                  <div className="border-t border-slate-800 bg-[#0B1220]/70 p-4 sm:p-5 space-y-5">
+                  <div className="border-t border-slate-800 bg-[#082026]/70 p-4 sm:p-5 space-y-5">
                     {changes.length > 0 && (
                       <div className="space-y-2.5">
                         <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-300">
@@ -267,7 +267,7 @@ export default function VersionHistoryTab({ projectId, refreshKey, onRestored })
                     )}
 
                     <div>
-                      <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
+                      <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#9DBBC0]">
                         Brief snapshot
                       </h3>
                       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -283,7 +283,7 @@ export default function VersionHistoryTab({ projectId, refreshKey, onRestored })
                                 'rounded-xl border p-3',
                                 isChanged
                                   ? 'border-amber-500/40 bg-amber-500/10'
-                                  : 'border-slate-800 bg-[#111827]'
+                                  : 'border-slate-800 bg-[#0C252C]'
                               )}
                             >
                               <div className="flex items-center justify-between gap-2">
@@ -303,7 +303,7 @@ export default function VersionHistoryTab({ projectId, refreshKey, onRestored })
                                   )}
                                 </div>
                               </div>
-                              <p className="mt-1.5 whitespace-pre-wrap text-xs leading-relaxed text-[#94A3B8]">
+                              <p className="mt-1.5 whitespace-pre-wrap text-xs leading-relaxed text-[#9DBBC0]">
                                 {val}
                               </p>
                             </div>

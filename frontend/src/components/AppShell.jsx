@@ -17,7 +17,7 @@ export function BrandLogo({ onClick }) {
       onClick={onClick}
       className="inline-flex items-center gap-2.5 group focus:outline-none"
     >
-      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#6366F1] shadow-primary transition-transform motion-safe:group-hover:scale-[1.03]">
+      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F7F8A] shadow-primary transition-transform motion-safe:group-hover:scale-[1.03]">
         <svg viewBox="0 0 24 24" className="h-4 w-4 text-white" fill="none">
           <path
             d="M6.5 5.5C6.5 4.67 7.17 4 8 4H14.5L18 7.5V18.5C18 19.33 17.33 20 16.5 20H8C7.17 20 6.5 19.33 6.5 18.5V5.5Z"
@@ -75,7 +75,7 @@ function SidebarContent({ pathname, onNavigate }) {
                 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
                 active
                   ? 'border border-indigo-500/35 bg-indigo-500/15 text-[#F8FAFC]'
-                  : 'border border-transparent text-[#94A3B8] hover:bg-slate-800/70 hover:text-[#F8FAFC]'
+                  : 'border border-transparent text-[#9DBBC0] hover:bg-slate-800/70 hover:text-[#F8FAFC]'
               )}
             >
               <Icon
@@ -116,7 +116,7 @@ export function AppShell({ children }) {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="rounded-lg border border-slate-800 bg-[#111827] p-2 text-slate-300 hover:bg-slate-800 hover:text-white"
+            className="rounded-lg border border-slate-800 bg-[#0C252C] p-2 text-slate-300 hover:bg-slate-800 hover:text-white"
             aria-label="Open navigation menu"
           >
             <Menu className="h-4 w-4" />

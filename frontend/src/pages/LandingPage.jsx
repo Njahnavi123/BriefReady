@@ -24,7 +24,7 @@ const FEATURES = [
     description:
       'Every extracted item must link to an exact quote from the client message so unverified claims never slip into your brief.',
     iconWrap: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/35',
-    accentBar: 'from-[#6366F1] to-indigo-400',
+    accentBar: 'from-[#0F7F8A] to-indigo-400',
   },
   {
     icon: ScanSearch,
@@ -56,7 +56,7 @@ const FEATURES = [
     description:
       'Edit all 10 structured brief fields directly, track unsaved changes, tick off confirmed deliverables, copy plain text, or export a clean PDF.',
     iconWrap: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/35',
-    accentBar: 'from-[#6366F1] to-sky-400',
+    accentBar: 'from-[#0F7F8A] to-sky-400',
   },
   {
     icon: MessageSquareQuote,
@@ -74,8 +74,8 @@ const STEPS = [
     title: 'Paste the client request',
     description:
       'Enter a project name, optional client and deadline, and the raw email or message your client sent.',
-    badgeClass: 'bg-[#6366F1] text-white shadow-primary',
-    borderAccent: 'border-t-[#6366F1]',
+    badgeClass: 'bg-[#0F7F8A] text-white shadow-primary',
+    borderAccent: 'border-t-[#0F7F8A]',
   },
   {
     number: '02',
@@ -116,7 +116,7 @@ export default function LandingPage() {
           <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
             <div className="flex justify-center text-center">
               <div className="flex max-w-3xl flex-col items-center">
-                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-[#111827]/90 px-3 py-1 text-xs font-medium text-slate-200">
+                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-[#0C252C]/90 px-3 py-1 text-xs font-medium text-slate-200">
                   <span className="h-2 w-2 rounded-full bg-teal-400" />
                   Requirement analysis &amp; brief builder
                 </div>
@@ -128,7 +128,7 @@ export default function LandingPage() {
                   </span>
                 </h1>
 
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#94A3B8] sm:text-[17px]">
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#9DBBC0] sm:text-[17px]">
                   Turn a vague client request into an editable project brief while
                   keeping what the client actually said strictly separate from what
                   is unclear or missing.
@@ -177,7 +177,7 @@ export default function LandingPage() {
                   <Icon className="h-6 w-6" />
                 </div>
                 <h3 className="mt-4 text-lg font-semibold text-[#F8FAFC]">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">{text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#9DBBC0]">{text}</p>
                 <p className={`mt-4 inline-block rounded-full border px-3 py-1 text-xs font-medium ${tone}`}>
                   {where}
                 </p>
@@ -196,7 +196,7 @@ export default function LandingPage() {
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#F8FAFC] sm:text-3xl">
             Everything you need to scope a request honestly
           </h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+          <p className="mt-2.5 text-sm leading-relaxed text-[#9DBBC0] sm:text-base">
             Every view separates exact client quotes from assumptions, vague wording,
             and open gaps.
           </p>
@@ -222,7 +222,7 @@ export default function LandingPage() {
                 <h3 className="mt-4 text-[15px] font-semibold text-[#F8FAFC]">
                   {feature.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                <p className="mt-2 text-sm leading-relaxed text-[#9DBBC0]">
                   {feature.description}
                 </p>
               </Card>
@@ -257,7 +257,7 @@ export default function LandingPage() {
                 <h3 className="mt-4 text-[15px] font-semibold text-[#F8FAFC]">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                <p className="mt-2 text-sm leading-relaxed text-[#9DBBC0]">
                   {step.description}
                 </p>
               </Card>

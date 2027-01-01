@@ -22,7 +22,7 @@ export function ErrorBanner({ message, onRetry, className }) {
             variant="outline"
             size="sm"
             onClick={onRetry}
-            className="border-red-500/40 bg-[#0B1220] text-red-200 hover:bg-red-500/15 shrink-0 self-start sm:self-center"
+            className="border-red-500/40 bg-[#082026] text-red-200 hover:bg-red-500/15 shrink-0 self-start sm:self-center"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Retry
@@ -56,7 +56,7 @@ export function AnalyzingBanner({
   return (
     <Card className="border-indigo-500/35 bg-indigo-500/10 p-5 shadow-none">
       <div className="flex items-start gap-3.5">
-        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-indigo-500/40 bg-[#0B1220] text-indigo-400">
+        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-indigo-500/40 bg-[#082026] text-indigo-400">
           <Loader2 className="h-4 w-4 animate-spin" />
         </div>
         <div className="min-w-0 flex-1">
@@ -66,7 +66,7 @@ export function AnalyzingBanner({
               {elapsed}s elapsed
             </span>
           </div>
-          <p className="mt-1 text-sm text-[#94A3B8]">{subtitle}</p>
+          <p className="mt-1 text-sm text-[#9DBBC0]">{subtitle}</p>
           <div className="mt-3 flex items-center gap-2 text-xs font-medium text-indigo-300">
             <span className="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-pulse-soft" />
             <span>{step}</span>

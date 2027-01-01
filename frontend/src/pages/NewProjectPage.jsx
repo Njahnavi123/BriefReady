@@ -88,7 +88,7 @@ export default function NewProjectPage() {
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <Link
         to="/projects"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#9DBBC0] transition-colors hover:text-[#F8FAFC]"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to projects
@@ -98,7 +98,7 @@ export default function NewProjectPage() {
         <h1 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
           New project
         </h1>
-        <p className="mt-1 text-sm text-[#94A3B8]">
+        <p className="mt-1 text-sm text-[#9DBBC0]">
           Paste the client&apos;s raw message. BriefReady will separate confirmed facts from unclear and missing requirements.
         </p>
       </div>
@@ -122,7 +122,7 @@ export default function NewProjectPage() {
               <Label htmlFor="project-name">
                 Project name <span className="text-red-400">*</span>
               </Label>
-              <span className="text-xs tabular-nums text-[#94A3B8]">
+              <span className="text-xs tabular-nums text-[#9DBBC0]">
                 {name.length}/{NAME_MAX}
               </span>
             </div>
@@ -142,7 +142,7 @@ export default function NewProjectPage() {
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <Label htmlFor="client-name">Client</Label>
-                <span className="text-xs tabular-nums text-[#94A3B8]">
+                <span className="text-xs tabular-nums text-[#9DBBC0]">
                   {client.length}/{CLIENT_MAX}
                 </span>
               </div>
@@ -198,7 +198,7 @@ export default function NewProjectPage() {
               required
             />
             <div className="flex items-center justify-between gap-2 text-xs">
-              <span className={cn(reqError ? 'text-red-400' : 'text-[#94A3B8]')}>
+              <span className={cn(reqError ? 'text-red-400' : 'text-[#9DBBC0]')}>
                 {reqError || 'Minimum 10 characters'}
               </span>
               <span
@@ -217,7 +217,7 @@ export default function NewProjectPage() {
           </div>
 
           <div className="flex flex-col-reverse gap-3 border-t border-slate-800 pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#9DBBC0]">
               First analysis can take over a minute while the backend initializes.
             </p>
             <Button

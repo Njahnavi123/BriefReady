@@ -216,7 +216,7 @@ export default function BriefTab({
                 size="sm"
                 onClick={handleReset}
                 disabled={saving}
-                className="border-amber-500/40 bg-[#0B1220] text-amber-200 hover:bg-amber-500/15"
+                className="border-amber-500/40 bg-[#082026] text-amber-200 hover:bg-amber-500/15"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Discard
@@ -250,7 +250,7 @@ export default function BriefTab({
           {/* Editable 10-field brief */}
           <div className="space-y-5 lg:col-span-8">
             <Card className="overflow-hidden">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-[#0D1322] px-5 py-4 sm:px-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-[#0A2228] px-5 py-4 sm:px-6">
                 <div className="flex items-center gap-3">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-indigo-500/35 bg-indigo-500/15 text-indigo-300">
                     <FileEdit className="h-4 w-4" />
@@ -259,7 +259,7 @@ export default function BriefTab({
                     <h2 className="text-base font-semibold text-[#F8FAFC]">
                       Editable project brief
                     </h2>
-                    <p className="mt-0.5 text-xs text-[#94A3B8]">
+                    <p className="mt-0.5 text-xs text-[#9DBBC0]">
                       Edited fields are preserved even if you add client replies later.
                     </p>
                   </div>
@@ -325,7 +325,7 @@ export default function BriefTab({
                     <div key={key} className="py-4 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="flex h-6 w-6 items-center justify-center rounded-md border border-slate-700/80 bg-[#0B1220] text-indigo-300">
+                          <span className="flex h-6 w-6 items-center justify-center rounded-md border border-slate-700/80 bg-[#082026] text-indigo-300">
                             <Icon className="h-3.5 w-3.5" />
                           </span>
                           <Label
@@ -344,7 +344,7 @@ export default function BriefTab({
                             </span>
                           )}
                         </div>
-                        <span className="text-[11px] tabular-nums text-[#94A3B8]">
+                        <span className="text-[11px] tabular-nums text-[#9DBBC0]">
                           {value.length}/{BRIEF_FIELD_MAX}
                         </span>
                       </div>
@@ -370,7 +370,7 @@ export default function BriefTab({
           {/* Deliverables checklist sidebar */}
           <div className="lg:col-span-4">
             <Card className="sticky top-6 overflow-hidden">
-              <div className="flex items-center justify-between gap-2 border-b border-slate-800 bg-[#0D1322] px-5 py-3.5">
+              <div className="flex items-center justify-between gap-2 border-b border-slate-800 bg-[#0A2228] px-5 py-3.5">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-500/35 bg-teal-500/15 text-teal-300">
                     <ListChecks className="h-4 w-4" />
@@ -385,12 +385,12 @@ export default function BriefTab({
               </div>
 
               <div className="p-5">
-                <p className="text-xs text-[#94A3B8]">
+                <p className="text-xs text-[#9DBBC0]">
                   Confirmed deliverables and features from the client request.
                 </p>
 
                 {checklist.length === 0 ? (
-                  <div className="mt-4 rounded-xl border border-dashed border-slate-700 bg-[#0B1220]/70 px-4 py-6 text-center text-xs text-[#94A3B8]">
+                  <div className="mt-4 rounded-xl border border-dashed border-slate-700 bg-[#082026]/70 px-4 py-6 text-center text-xs text-[#9DBBC0]">
                     No confirmed deliverables or features extracted yet.
                   </div>
                 ) : (
@@ -406,7 +406,7 @@ export default function BriefTab({
                               'flex w-full items-start gap-2.5 rounded-lg border px-3 py-2.5 text-left text-sm transition-colors',
                               checked
                                 ? 'border-emerald-500/35 bg-emerald-500/10 text-slate-400 line-through'
-                                : 'border-slate-800 bg-[#0B1220] text-[#F8FAFC] hover:border-slate-700 hover:bg-slate-800/60'
+                                : 'border-slate-800 bg-[#082026] text-[#F8FAFC] hover:border-slate-700 hover:bg-slate-800/60'
                             )}
                           >
                             {checked ? (

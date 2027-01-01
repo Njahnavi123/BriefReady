@@ -26,8 +26,8 @@ export default function App() {
         toastOptions={{
           style: {
             fontFamily: 'Inter, system-ui, sans-serif',
-            background: '#111827',
-            borderColor: '#1F2937',
+            background: '#0C252C',
+            borderColor: '#1D434C',
             color: '#F8FAFC',
           },
         }}

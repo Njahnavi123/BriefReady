@@ -37,7 +37,7 @@ function DraftBox({ draft }) {
   };
 
   return (
-    <div className="mt-2.5 overflow-hidden rounded-xl border border-indigo-500/35 bg-[#090D16]">
+    <div className="mt-2.5 overflow-hidden rounded-xl border border-indigo-500/35 bg-[#06181D]">
       <div className="flex items-center justify-between gap-2 border-b border-slate-800 bg-indigo-500/10 px-3 py-1.5">
         <span className="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">
           Draft
@@ -136,7 +136,7 @@ export function MentorDrawer() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-indigo-400/40 bg-[#6366F1] px-4 py-3 text-sm font-semibold text-white shadow-primary transition-all hover:bg-[#4F46E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090D16]"
+          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-indigo-400/40 bg-[#0F7F8A] px-4 py-3 text-sm font-semibold text-white shadow-primary transition-all hover:bg-[#0B6770] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7F8A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06181D]"
           aria-label="Open BriefReady Mentor"
         >
           <Sparkles className="h-4 w-4" />
@@ -151,7 +151,7 @@ export function MentorDrawer() {
             className="fixed inset-0 bg-black/50 backdrop-blur-[1px]"
             onClick={() => setOpen(false)}
           />
-          <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-slate-800 bg-[#0D1322] shadow-modal">
+          <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-slate-800 bg-[#0A2228] shadow-modal">
             {/* Header */}
             <div className="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3.5">
               <div className="flex items-center gap-2.5 min-w-0">
@@ -162,7 +162,7 @@ export function MentorDrawer() {
                   <h2 className="truncate text-sm font-semibold text-[#F8FAFC]">
                     BriefReady Mentor
                   </h2>
-                  <p className="text-[11px] text-[#94A3B8]">
+                  <p className="text-[11px] text-[#9DBBC0]">
                     {currentProjectId
                       ? 'Connected to current project'
                       : 'Workspace assistant'}
@@ -216,7 +216,7 @@ export function MentorDrawer() {
                     <p className="mt-3 text-sm font-semibold text-[#F8FAFC]">
                       Ask BriefReady Mentor
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#9DBBC0]">
                       Get help drafting client questions, updating requirements, or summarizing your projects.
                     </p>
                   </div>
@@ -228,7 +228,7 @@ export function MentorDrawer() {
                         type="button"
                         disabled={sending}
                         onClick={() => sendMessage(chip)}
-                        className="rounded-xl border border-slate-800 bg-[#111827] px-3.5 py-2.5 text-left text-xs font-medium text-slate-200 transition-colors hover:border-indigo-500/50 hover:bg-indigo-500/10 hover:text-white disabled:opacity-50"
+                        className="rounded-xl border border-slate-800 bg-[#0C252C] px-3.5 py-2.5 text-left text-xs font-medium text-slate-200 transition-colors hover:border-indigo-500/50 hover:bg-indigo-500/10 hover:text-white disabled:opacity-50"
                       >
                         {chip}
                       </button>
@@ -248,8 +248,8 @@ export function MentorDrawer() {
                       className={cn(
                         'max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed',
                         msg.role === 'user'
-                          ? 'bg-[#6366F1] text-white'
-                          : 'border border-slate-800 bg-[#111827] text-slate-200'
+                          ? 'bg-[#0F7F8A] text-white'
+                          : 'border border-slate-800 bg-[#0C252C] text-slate-200'
                       )}
                     >
                       <p className="whitespace-pre-wrap break-words">{msg.content}</p>
@@ -261,7 +261,7 @@ export function MentorDrawer() {
 
               {sending && (
                 <div className="flex justify-start">
-                  <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-800 bg-[#111827] px-3.5 py-2.5 text-xs text-[#94A3B8]">
+                  <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-800 bg-[#0C252C] px-3.5 py-2.5 text-xs text-[#9DBBC0]">
                     <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-400" />
                     Thinking…
                   </div>
@@ -290,7 +290,7 @@ export function MentorDrawer() {
                     type="button"
                     disabled={sending}
                     onClick={() => sendMessage(chip)}
-                    className="shrink-0 rounded-full border border-slate-700/90 bg-[#111827] px-2.5 py-1 text-[11px] font-medium text-[#94A3B8] transition-colors hover:border-indigo-500/50 hover:text-[#F8FAFC] disabled:opacity-50"
+                    className="shrink-0 rounded-full border border-slate-700/90 bg-[#0C252C] px-2.5 py-1 text-[11px] font-medium text-[#9DBBC0] transition-colors hover:border-indigo-500/50 hover:text-[#F8FAFC] disabled:opacity-50"
                   >
                     {chip}
                   </button>
@@ -301,7 +301,7 @@ export function MentorDrawer() {
             {/* Composer */}
             <form
               onSubmit={handleSubmit}
-              className="border-t border-slate-800 bg-[#0B1220] p-3"
+              className="border-t border-slate-800 bg-[#082026] p-3"
             >
               <div className="flex items-end gap-2">
                 <Textarea
@@ -316,7 +316,7 @@ export function MentorDrawer() {
                   rows={2}
                   disabled={sending}
                   placeholder="Ask anything about your briefs…"
-                  className="min-h-[44px] max-h-28 resize-none bg-[#111827] text-sm"
+                  className="min-h-[44px] max-h-28 resize-none bg-[#0C252C] text-sm"
                 />
                 <Button
                   type="submit"

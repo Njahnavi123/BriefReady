@@ -3,16 +3,16 @@ import { cva } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090D16] disabled:pointer-events-none disabled:opacity-50 motion-safe:active:scale-[0.99]',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7F8A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06181D] disabled:pointer-events-none disabled:opacity-50 motion-safe:active:scale-[0.99]',
   {
     variants: {
       variant: {
-        default: 'bg-[#6366F1] text-white shadow-primary hover:bg-[#4F46E5]',
+        default: 'bg-[#0F7F8A] text-white shadow-primary hover:bg-[#0B6770]',
         secondary:
           'bg-slate-800/90 text-[#F8FAFC] hover:bg-slate-700/90 border border-slate-700/80',
         outline:
-          'border border-slate-700/90 bg-[#111827] text-[#F8FAFC] hover:bg-slate-800/90 hover:border-slate-600',
-        ghost: 'text-[#94A3B8] hover:bg-slate-800/80 hover:text-[#F8FAFC]',
+          'border border-slate-700/90 bg-[#0C252C] text-[#F8FAFC] hover:bg-slate-800/90 hover:border-slate-600',
+        ghost: 'text-[#9DBBC0] hover:bg-slate-800/80 hover:text-[#F8FAFC]',
         destructive: 'bg-red-600 text-white shadow-sm hover:bg-red-500',
       },
       size: {
@@ -44,7 +44,7 @@ export const Card = React.forwardRef(({ className, ...props }, ref) => (
   <div
     ref={ref}
     className={cn(
-      'rounded-xl border border-slate-800/90 bg-[#111827] text-[#F8FAFC] shadow-card',
+      'rounded-xl border border-slate-800/90 bg-[#0C252C] text-[#F8FAFC] shadow-card',
       className
     )}
     {...props}
@@ -61,7 +61,7 @@ export const Badge = ({ className, variant = 'secondary', ...props }) => {
     success: 'border-emerald-500/35 bg-emerald-500/15 text-emerald-300',
     warning: 'border-amber-500/35 bg-amber-500/15 text-amber-300',
     danger: 'border-red-500/35 bg-red-500/15 text-red-300',
-    outline: 'border-slate-700/90 bg-transparent text-[#94A3B8]',
+    outline: 'border-slate-700/90 bg-transparent text-[#9DBBC0]',
   };
   return (
     <span
@@ -79,7 +79,7 @@ export const Input = React.forwardRef(({ className, ...props }, ref) => (
   <input
     ref={ref}
     className={cn(
-      'flex h-10 w-full rounded-lg border border-slate-700/90 bg-[#0B1220] px-3.5 py-2 text-sm text-[#F8FAFC] placeholder:text-slate-500 transition-colors focus-visible:outline-none focus-visible:border-[#6366F1] focus-visible:ring-2 focus-visible:ring-[#6366F1]/30 disabled:cursor-not-allowed disabled:opacity-50',
+      'flex h-10 w-full rounded-lg border border-slate-700/90 bg-[#082026] px-3.5 py-2 text-sm text-[#F8FAFC] placeholder:text-slate-500 transition-colors focus-visible:outline-none focus-visible:border-[#0F7F8A] focus-visible:ring-2 focus-visible:ring-[#0F7F8A]/30 disabled:cursor-not-allowed disabled:opacity-50',
       className
     )}
     {...props}
@@ -91,7 +91,7 @@ export const Textarea = React.forwardRef(({ className, ...props }, ref) => (
   <textarea
     ref={ref}
     className={cn(
-      'flex min-h-[100px] w-full rounded-lg border border-slate-700/90 bg-[#0B1220] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-slate-500 transition-colors focus-visible:outline-none focus-visible:border-[#6366F1] focus-visible:ring-2 focus-visible:ring-[#6366F1]/30 disabled:cursor-not-allowed disabled:opacity-50 resize-y',
+      'flex min-h-[100px] w-full rounded-lg border border-slate-700/90 bg-[#082026] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-slate-500 transition-colors focus-visible:outline-none focus-visible:border-[#0F7F8A] focus-visible:ring-2 focus-visible:ring-[#0F7F8A]/30 disabled:cursor-not-allowed disabled:opacity-50 resize-y',
       className
     )}
     {...props}

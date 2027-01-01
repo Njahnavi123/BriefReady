@@ -124,7 +124,7 @@ export default function AnalysisTab({ project }) {
           <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-[#F8FAFC]">
             {confirmedItems.length}
           </p>
-          <p className="mt-1 text-xs text-[#94A3B8]">Verified quotes</p>
+          <p className="mt-1 text-xs text-[#9DBBC0]">Verified quotes</p>
         </Card>
 
         <Card className="border-t-[3px] border-t-amber-500 p-4 transition-shadow hover:shadow-card-hover">
@@ -139,7 +139,7 @@ export default function AnalysisTab({ project }) {
           <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-[#F8FAFC]">
             {unclearItems.length}
           </p>
-          <p className="mt-1 text-xs text-[#94A3B8]">Needs specifics</p>
+          <p className="mt-1 text-xs text-[#9DBBC0]">Needs specifics</p>
         </Card>
 
         <Card className="border-t-[3px] border-t-red-500 p-4 transition-shadow hover:shadow-card-hover">
@@ -154,7 +154,7 @@ export default function AnalysisTab({ project }) {
           <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-[#F8FAFC]">
             {missingFields.length}
           </p>
-          <p className="mt-1 text-xs text-[#94A3B8]">Of 10 fields</p>
+          <p className="mt-1 text-xs text-[#9DBBC0]">Of 10 fields</p>
         </Card>
 
         <Card
@@ -184,16 +184,16 @@ export default function AnalysisTab({ project }) {
             <p className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
               {risk.level}
             </p>
-            <span className="text-xs font-medium tabular-nums text-[#94A3B8]">
+            <span className="text-xs font-medium tabular-nums text-[#9DBBC0]">
               {risk.score} pts
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#94A3B8]">
+          <p className="mt-1 text-xs text-[#9DBBC0]">
             {riskReasons.length} {riskReasons.length === 1 ? 'reason' : 'reasons'}
           </p>
         </Card>
 
-        <Card className="col-span-2 sm:col-span-1 border-t-[3px] border-t-[#6366F1] p-4 transition-shadow hover:shadow-card-hover">
+        <Card className="col-span-2 sm:col-span-1 border-t-[3px] border-t-[#0F7F8A] p-4 transition-shadow hover:shadow-card-hover">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
               Confidence
@@ -205,7 +205,7 @@ export default function AnalysisTab({ project }) {
           <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-[#F8FAFC]">
             {confidence}%
           </p>
-          <p className="mt-1 text-xs text-[#94A3B8]">Rule-based score</p>
+          <p className="mt-1 text-xs text-[#9DBBC0]">Rule-based score</p>
         </Card>
       </div>
 
@@ -217,7 +217,7 @@ export default function AnalysisTab({ project }) {
             <h2 className="text-sm font-semibold text-[#F8FAFC]">
               Brief confidence
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+            <p className="mt-1 text-xs leading-relaxed text-[#9DBBC0]">
               Computed from the 10 brief fields verified against exact quotes from the request.
             </p>
           </div>
@@ -238,7 +238,7 @@ export default function AnalysisTab({ project }) {
                 <h2 className="text-sm font-semibold text-[#F8FAFC]">
                   Risk breakdown
                 </h2>
-                <p className="text-xs text-[#94A3B8]">
+                <p className="text-xs text-[#9DBBC0]">
                   Total score:{' '}
                   <span className="font-semibold tabular-nums text-[#F8FAFC]">
                     {risk.score} pts
@@ -261,7 +261,7 @@ export default function AnalysisTab({ project }) {
               {riskReasons.map((r, i) => (
                 <li
                   key={i}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-slate-800 bg-[#0B1220] px-3.5 py-2.5 text-sm"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-slate-800 bg-[#082026] px-3.5 py-2.5 text-sm"
                 >
                   <span className="text-slate-200">{r.reason}</span>
                   <span
@@ -281,7 +281,7 @@ export default function AnalysisTab({ project }) {
 
       {/* Original request (always visible with highlighted quotes) */}
       <Card className="overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-[#0D1322] px-5 py-3.5 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-[#0A2228] px-5 py-3.5 sm:px-6">
           <div className="flex items-center gap-2">
             <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-indigo-500/35 bg-indigo-500/15 text-indigo-300">
               <Quote className="h-3.5 w-3.5" />
@@ -309,7 +309,7 @@ export default function AnalysisTab({ project }) {
         </div>
 
         <div className="p-5 sm:p-6 space-y-4">
-          <div className="rounded-xl border border-slate-800 bg-[#0B1220] p-4 sm:p-5">
+          <div className="rounded-xl border border-slate-800 bg-[#082026] p-4 sm:p-5">
             <HighlightedText
               text={project.request_text}
               entries={highlightEntries}
@@ -351,13 +351,13 @@ export default function AnalysisTab({ project }) {
                   Confirmed
                 </h3>
               </div>
-              <span className="rounded-full border border-emerald-500/40 bg-[#0B1220] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-emerald-300">
+              <span className="rounded-full border border-emerald-500/40 bg-[#082026] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-emerald-300">
                 {confirmedItems.length}
               </span>
             </div>
             <div className="flex-1 space-y-3 p-4">
               {confirmedItems.length === 0 ? (
-                <p className="py-4 text-center text-xs text-[#94A3B8]">
+                <p className="py-4 text-center text-xs text-[#9DBBC0]">
                   No requirements confirmed yet.
                 </p>
               ) : (
@@ -373,7 +373,7 @@ export default function AnalysisTab({ project }) {
                       {item.value}
                     </p>
                     {item.quote && (
-                      <blockquote className="mt-2 border-l-2 border-emerald-400 pl-2.5 text-xs italic text-[#94A3B8]">
+                      <blockquote className="mt-2 border-l-2 border-emerald-400 pl-2.5 text-xs italic text-[#9DBBC0]">
                         &ldquo;{item.quote}&rdquo;
                       </blockquote>
                     )}
@@ -393,13 +393,13 @@ export default function AnalysisTab({ project }) {
                 <HelpCircle className="h-4 w-4 text-amber-400" />
                 <h3 className="text-sm font-semibold text-amber-200">Unclear</h3>
               </div>
-              <span className="rounded-full border border-amber-500/40 bg-[#0B1220] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-amber-300">
+              <span className="rounded-full border border-amber-500/40 bg-[#082026] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-amber-300">
                 {unclearItems.length}
               </span>
             </div>
             <div className="flex-1 space-y-3 p-4">
               {unclearItems.length === 0 ? (
-                <p className="py-4 text-center text-xs text-[#94A3B8]">
+                <p className="py-4 text-center text-xs text-[#9DBBC0]">
                   No unclear statements flagged.
                 </p>
               ) : (
@@ -415,7 +415,7 @@ export default function AnalysisTab({ project }) {
                       {item.value}
                     </p>
                     {item.quote && (
-                      <blockquote className="mt-2 border-l-2 border-amber-400 pl-2.5 text-xs italic text-[#94A3B8]">
+                      <blockquote className="mt-2 border-l-2 border-amber-400 pl-2.5 text-xs italic text-[#9DBBC0]">
                         &ldquo;{item.quote}&rdquo;
                       </blockquote>
                     )}
@@ -435,13 +435,13 @@ export default function AnalysisTab({ project }) {
                 <CircleSlash className="h-4 w-4 text-red-400" />
                 <h3 className="text-sm font-semibold text-red-200">Missing</h3>
               </div>
-              <span className="rounded-full border border-red-500/40 bg-[#0B1220] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-red-300">
+              <span className="rounded-full border border-red-500/40 bg-[#082026] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-red-300">
                 {missingFields.length}
               </span>
             </div>
             <div className="flex-1 space-y-2.5 p-4">
               {missingFields.length === 0 ? (
-                <p className="py-4 text-center text-xs text-[#94A3B8]">
+                <p className="py-4 text-center text-xs text-[#9DBBC0]">
                   Every brief field has been mentioned.
                 </p>
               ) : (
@@ -480,7 +480,7 @@ export default function AnalysisTab({ project }) {
             <h2 className="text-sm font-semibold text-[#F8FAFC]">
               10-field brief coverage
             </h2>
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#9DBBC0]">
               Status of every required brief section derived from quote-verified analysis.
             </p>
           </div>
@@ -536,11 +536,11 @@ export default function AnalysisTab({ project }) {
           </div>
 
           {vagueTerms.length === 0 ? (
-            <p className="mt-4 rounded-xl border border-slate-800 bg-[#0B1220] px-4 py-5 text-center text-sm text-[#94A3B8]">
+            <p className="mt-4 rounded-xl border border-slate-800 bg-[#082026] px-4 py-5 text-center text-sm text-[#9DBBC0]">
               No vague wording detected in the request.
             </p>
           ) : (
-            <div className="mt-4 divide-y divide-slate-800 rounded-xl border border-slate-800 bg-[#0B1220]">
+            <div className="mt-4 divide-y divide-slate-800 rounded-xl border border-slate-800 bg-[#082026]">
               {vagueTerms.map((v, i) => (
                 <div
                   key={i}
@@ -549,7 +549,7 @@ export default function AnalysisTab({ project }) {
                   <span className="inline-flex items-center rounded-md border border-amber-500/35 bg-amber-500/15 px-2 py-0.5 font-medium text-amber-200">
                     &ldquo;{v.term}&rdquo;
                   </span>
-                  <span className="text-xs text-[#94A3B8]">{v.why}</span>
+                  <span className="text-xs text-[#9DBBC0]">{v.why}</span>
                 </div>
               ))}
             </div>
@@ -572,7 +572,7 @@ export default function AnalysisTab({ project }) {
           </div>
 
           {contradictions.length === 0 ? (
-            <p className="mt-4 rounded-xl border border-slate-800 bg-[#0B1220] px-4 py-5 text-center text-sm text-[#94A3B8]">
+            <p className="mt-4 rounded-xl border border-slate-800 bg-[#082026] px-4 py-5 text-center text-sm text-[#9DBBC0]">
               No contradicting statements found.
             </p>
           ) : (
@@ -583,10 +583,10 @@ export default function AnalysisTab({ project }) {
                   className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 space-y-2.5"
                 >
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <blockquote className="rounded-lg border border-red-500/25 bg-[#0B1220] px-3 py-2 text-xs italic text-slate-200">
+                    <blockquote className="rounded-lg border border-red-500/25 bg-[#082026] px-3 py-2 text-xs italic text-slate-200">
                       &ldquo;{c.quote_a}&rdquo;
                     </blockquote>
-                    <blockquote className="rounded-lg border border-red-500/25 bg-[#0B1220] px-3 py-2 text-xs italic text-slate-200">
+                    <blockquote className="rounded-lg border border-red-500/25 bg-[#082026] px-3 py-2 text-xs italic text-slate-200">
                       &ldquo;{c.quote_b}&rdquo;
                     </blockquote>
                   </div>
