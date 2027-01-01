@@ -1,15 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowDown,
   ArrowRight,
-  CheckCircle2,
-  CircleSlash,
-  ClipboardCheck,
   FileEdit,
   FileSearch,
   Gauge,
-  HelpCircle,
   MessageSquareQuote,
   Plus,
   Quote,
@@ -104,8 +99,8 @@ export default function LandingPage() {
       <section className="relative overflow-hidden border-b border-slate-800/80 bg-hero-glow">
         <div className="bg-subtle-grid">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-6">
+            <div className="flex justify-center text-center">
+              <div className="flex max-w-3xl flex-col items-center">
                 <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-[#111827]/90 px-3 py-1 text-xs font-medium text-slate-200">
                   <span className="h-2 w-2 rounded-full bg-teal-400" />
                   Requirement analysis &amp; brief builder
@@ -124,7 +119,7 @@ export default function LandingPage() {
                   is unclear or missing.
                 </p>
 
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:flex-row sm:items-center">
                   <Link to="/new" className="w-full sm:w-auto">
                     <Button size="lg" className="w-full sm:w-auto">
                       <Plus className="h-4 w-4" />
@@ -149,90 +144,6 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              {/* Static Example transformation card */}
-              <div className="lg:col-span-6">
-                <Card className="overflow-hidden border-slate-700/80 bg-[#111827]/95 shadow-card-hover">
-                  <div className="flex items-center justify-between border-b border-slate-800 bg-[#0D1322] px-4 py-2.5">
-                    <div className="flex items-center gap-2">
-                      <ClipboardCheck className="h-4 w-4 text-indigo-400" />
-                      <span className="text-xs font-semibold text-[#F8FAFC]">
-                        How a request breaks down
-                      </span>
-                    </div>
-                    <Badge variant="indigo" className="text-[11px] font-semibold">
-                      Example
-                    </Badge>
-                  </div>
-
-                  <div className="p-4 sm:p-5 space-y-4">
-                    <div className="rounded-xl border border-slate-800 bg-[#0B1220] p-3.5">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
-                        Client message
-                      </p>
-                      <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#F8FAFC]">
-                        &ldquo;Build a{' '}
-                        <mark className="hl-unclear">modern</mark>{' '}
-                        <mark className="hl-confirmed">ecommerce website</mark>{' '}
-                        <mark className="hl-unclear">ASAP</mark>.&rdquo;
-                      </p>
-                    </div>
-
-                    <div className="flex items-center justify-center">
-                      <div className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/35 bg-teal-500/15 px-3 py-1 text-[11px] font-semibold text-teal-300">
-                        <ArrowDown className="h-3.5 w-3.5" />
-                        Structured brief
-                      </div>
-                    </div>
-
-                    <div className="space-y-2.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5">
-                        <div className="min-w-0">
-                          <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
-                            Deliverables
-                          </p>
-                          <p className="text-sm font-medium text-[#F8FAFC]">
-                            Ecommerce website
-                          </p>
-                        </div>
-                        <Badge variant="success" className="gap-1">
-                          <CheckCircle2 className="h-3.5 w-3.5" />
-                          Confirmed
-                        </Badge>
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5">
-                        <div className="min-w-0">
-                          <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
-                            Design &amp; Timeline
-                          </p>
-                          <p className="text-sm font-medium text-[#F8FAFC]">
-                            &ldquo;modern&rdquo;, &ldquo;ASAP&rdquo; — needs specifics
-                          </p>
-                        </div>
-                        <Badge variant="warning" className="gap-1">
-                          <HelpCircle className="h-3.5 w-3.5" />
-                          Unclear
-                        </Badge>
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5">
-                        <div className="min-w-0">
-                          <p className="text-[11px] font-semibold uppercase tracking-wider text-red-300">
-                            Budget &amp; Deployment
-                          </p>
-                          <p className="text-sm font-medium text-[#F8FAFC]">
-                            To Be Confirmed
-                          </p>
-                        </div>
-                        <Badge variant="danger" className="gap-1">
-                          <CircleSlash className="h-3.5 w-3.5" />
-                          Missing
-                        </Badge>
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-              </div>
             </div>
           </div>
         </div>
