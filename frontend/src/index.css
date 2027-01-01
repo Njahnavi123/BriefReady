@@ -4,23 +4,23 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%; /* #F8FAFC */
-    --foreground: 222.2 47.4% 11.2%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 47.4% 11.2%;
-    --primary: 221.2 83.2% 53.3%; /* #2563EB */
+    --background: 222 44% 6%; /* #090D16 */
+    --foreground: 210 40% 98%; /* #F8FAFC */
+    --card: 221 39% 11%; /* #111827 */
+    --card-foreground: 210 40% 98%;
+    --primary: 239 84% 67%; /* #6366F1 */
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 214 95% 96%;
-    --accent-foreground: 221.2 83.2% 45%;
-    --destructive: 0 72.2% 50.6%;
+    --secondary: 217 33% 16%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 20% 65%; /* #94A3B8 */
+    --accent: 239 50% 18%;
+    --accent-foreground: 229 94% 85%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
+    --border: 217 30% 18%;
+    --input: 217 30% 18%;
+    --ring: 239 84% 67%;
     --radius: 0.75rem;
   }
 
@@ -30,10 +30,17 @@
 
   html {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-[#F8FAFC] text-slate-900 antialiased;
+    background-color: #090d16;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -18%, rgba(99, 102, 241, 0.16), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 92% 12%, rgba(20, 184, 166, 0.08), transparent 55%);
+    background-attachment: fixed;
+    color: #f8fafc;
+    @apply antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
@@ -44,46 +51,59 @@
 
 .bg-subtle-grid {
   background-image:
-    linear-gradient(to right, rgba(37, 99, 235, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(13, 148, 136, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
-/* Soft blue-to-teal hero wash */
-.bg-hero-wash {
+.bg-hero-glow {
   background:
-    radial-gradient(ellipse 75% 65% at 15% 15%, rgba(37, 99, 235, 0.14), transparent 60%),
-    radial-gradient(ellipse 65% 60% at 85% 20%, rgba(13, 148, 136, 0.14), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 50% 80%, rgba(79, 70, 229, 0.07), transparent 65%),
-    linear-gradient(135deg, #eff6ff 0%, #f5f3ff 42%, #f0fdfa 100%);
+    radial-gradient(ellipse 70% 60% at 15% 15%, rgba(99, 102, 241, 0.2), transparent 62%),
+    radial-gradient(ellipse 60% 55% at 88% 20%, rgba(20, 184, 166, 0.12), transparent 60%);
 }
 
-/* Unified status highlights inside original request */
+/* Status quote highlights for dark midnight surfaces */
 mark.hl-confirmed {
-  background-color: #dcfce7;
-  color: #14532d;
-  border-bottom: 2px solid #16a34a;
+  background-color: rgba(16, 185, 129, 0.18);
+  color: #a7f3d0;
+  border-bottom: 2px solid #34d399;
   border-radius: 4px;
   padding: 1px 4px;
 }
 
 mark.hl-unclear {
-  background-color: #fef3c7;
-  color: #78350f;
-  border-bottom: 2px solid #d97706;
+  background-color: rgba(245, 158, 11, 0.2);
+  color: #fde68a;
+  border-bottom: 2px solid #fbbf24;
   border-radius: 4px;
   padding: 1px 4px;
 }
 
 mark.hl-contradiction {
-  background-color: #fee2e2;
-  color: #7f1d1d;
-  border-bottom: 2px dashed #dc2626;
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #fecaca;
+  border-bottom: 2px dashed #f87171;
   border-radius: 4px;
   padding: 1px 4px;
 }
 
-/* Respect user reduced motion preference */
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.36);
+}
+
+/* Respect reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -92,5 +112,41 @@ mark.hl-contradiction {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Clean white PDF print stylesheet showing only the brief */
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+  }
+
+  aside,
+  header,
+  .no-print,
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+
+  main,
+  .print-reset {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .print-only-brief {
+    display: block !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
   }
 }

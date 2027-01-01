@@ -20,11 +20,15 @@ export default function App() {
         </Routes>
       </AppShell>
       <Toaster
-        position="bottom-right"
+        theme="dark"
+        position="bottom-left"
         richColors
         toastOptions={{
           style: {
             fontFamily: 'Inter, system-ui, sans-serif',
+            background: '#111827',
+            borderColor: '#1F2937',
+            color: '#F8FAFC',
           },
         }}
       />

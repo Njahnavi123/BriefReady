@@ -8,7 +8,7 @@ export function ConfidenceRing({ value = 0, size = 96, strokeWidth = 8, classNam
   const offset = circumference - (clamped / 100) * circumference;
 
   const strokeColor =
-    clamped >= 75 ? '#059669' : clamped >= 45 ? '#D97706' : '#DC2626';
+    clamped >= 75 ? '#34D399' : clamped >= 45 ? '#FBBF24' : '#F87171';
 
   return (
     <div
@@ -22,7 +22,7 @@ export function ConfidenceRing({ value = 0, size = 96, strokeWidth = 8, classNam
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#E2E8F0"
+          stroke="#1F2937"
           strokeWidth={strokeWidth}
         />
         <circle
@@ -41,14 +41,14 @@ export function ConfidenceRing({ value = 0, size = 96, strokeWidth = 8, classNam
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span
           className={cn(
-            'font-semibold tracking-tight text-slate-900 tabular-nums leading-none',
+            'font-semibold tracking-tight text-[#F8FAFC] tabular-nums leading-none',
             size <= 48 ? 'text-[11px]' : size <= 72 ? 'text-sm' : 'text-xl'
           )}
         >
           {clamped}%
         </span>
         {size >= 84 && (
-          <span className="mt-1 text-[10px] font-medium uppercase tracking-wider text-slate-500">
+          <span className="mt-1 text-[10px] font-medium uppercase tracking-wider text-[#94A3B8]">
             Confidence
           </span>
         )}

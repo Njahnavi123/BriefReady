@@ -80,7 +80,6 @@ export default function QuestionsTab({ project, onRefreshed }) {
     setError('');
     try {
       await api.reply(project.id, trimmed);
-      // Refresh project data from API after reply
       const refreshed = await api.get(project.id);
       setReplyText('');
       onRefreshed(refreshed);
@@ -97,16 +96,16 @@ export default function QuestionsTab({ project, onRefreshed }) {
       {/* Questions list */}
       <div className="space-y-5 lg:col-span-7">
         <Card className="overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/70 px-5 py-4 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-[#0D1322] px-5 py-4 sm:px-6">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-indigo-200/80 bg-indigo-50 text-[#4F46E5]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-indigo-500/35 bg-indigo-500/15 text-indigo-300">
                 <MessageSquareQuote className="h-4 w-4" />
               </div>
               <div>
-                <h2 className="text-base font-semibold text-slate-900">
+                <h2 className="text-base font-semibold text-[#F8FAFC]">
                   Clarification questions
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-500">
+                <p className="mt-0.5 text-xs text-[#94A3B8]">
                   Ordered by priority to resolve the biggest unknowns first.
                 </p>
               </div>
@@ -120,12 +119,12 @@ export default function QuestionsTab({ project, onRefreshed }) {
             >
               {copied ? (
                 <>
-                  <Check className="h-4 w-4 text-emerald-600" />
+                  <Check className="h-4 w-4 text-emerald-400" />
                   Copied
                 </>
               ) : (
                 <>
-                  <Copy className="h-4 w-4 text-slate-500" />
+                  <Copy className="h-4 w-4 text-slate-400" />
                   Copy all
                 </>
               )}
@@ -134,12 +133,12 @@ export default function QuestionsTab({ project, onRefreshed }) {
 
           <div className="p-5 sm:p-6">
             {sortedQuestions.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-10 text-center">
-                <HelpCircle className="h-6 w-6 text-slate-400" />
-                <p className="mt-2 text-sm font-medium text-slate-700">
+              <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-[#0B1220]/70 px-4 py-10 text-center">
+                <HelpCircle className="h-6 w-6 text-slate-500" />
+                <p className="mt-2 text-sm font-medium text-slate-200">
                   No follow-up questions generated
                 </p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-[#94A3B8]">
                   Your project requirements look clear for now.
                 </p>
               </div>
@@ -150,10 +149,10 @@ export default function QuestionsTab({ project, onRefreshed }) {
                   return (
                     <li
                       key={idx}
-                      className="rounded-xl border border-slate-200/80 bg-white p-4 transition-colors hover:border-slate-300"
+                      className="rounded-xl border border-slate-800 bg-[#0B1220] p-4 transition-colors hover:border-slate-700"
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-md border border-blue-200/80 bg-blue-50 px-1.5 text-[11px] font-semibold tabular-nums text-[#2563EB]">
+                        <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-md border border-indigo-500/35 bg-indigo-500/15 px-1.5 text-[11px] font-semibold tabular-nums text-indigo-300">
                           {idx + 1}
                         </span>
                         <Badge variant={meta.variant} className="text-[11px]">
@@ -165,7 +164,7 @@ export default function QuestionsTab({ project, onRefreshed }) {
                           </Badge>
                         )}
                       </div>
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-900">
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#F8FAFC]">
                         {q.question}
                       </p>
                     </li>
@@ -191,12 +190,12 @@ export default function QuestionsTab({ project, onRefreshed }) {
         )}
 
         <Card className="overflow-hidden">
-          <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/70 px-5 py-3.5 sm:px-6">
+          <div className="flex items-center justify-between gap-2 border-b border-slate-800 bg-[#0D1322] px-5 py-3.5 sm:px-6">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-200/80 bg-teal-50 text-[#0D9488]">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-500/35 bg-teal-500/15 text-teal-300">
                 <MessageSquarePlus className="h-4 w-4" />
               </div>
-              <h2 className="text-sm font-semibold text-slate-900">
+              <h2 className="text-sm font-semibold text-[#F8FAFC]">
                 Client reply
               </h2>
             </div>
@@ -206,7 +205,7 @@ export default function QuestionsTab({ project, onRefreshed }) {
           </div>
 
           <div className="p-5 sm:p-6">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#94A3B8]">
               Paste the client&apos;s answers to re-run analysis. Manual edits you saved in the Brief tab are kept intact.
             </p>
 
@@ -229,7 +228,7 @@ export default function QuestionsTab({ project, onRefreshed }) {
                   disabled={submitting || limitReached}
                   className="min-h-[120px] leading-relaxed"
                 />
-                <div className="flex items-center justify-between text-xs text-slate-500">
+                <div className="flex items-center justify-between text-xs text-[#94A3B8]">
                   <span>
                     {limitReached
                       ? 'Reply limit reached (max 5).'
@@ -238,7 +237,7 @@ export default function QuestionsTab({ project, onRefreshed }) {
                   <span
                     className={cn(
                       'tabular-nums font-medium',
-                      replyText.length > REPLY_MAX ? 'text-red-600' : 'text-slate-400'
+                      replyText.length > REPLY_MAX ? 'text-red-400' : 'text-slate-400'
                     )}
                   >
                     {replyText.length.toLocaleString()} / {REPLY_MAX.toLocaleString()}
@@ -270,18 +269,18 @@ export default function QuestionsTab({ project, onRefreshed }) {
 
         {/* Earlier replies */}
         <Card className="overflow-hidden">
-          <div className="flex items-center gap-2.5 border-b border-slate-100 bg-slate-50/70 px-5 py-3.5 sm:px-6">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-200/80 bg-blue-50 text-[#2563EB]">
+          <div className="flex items-center gap-2.5 border-b border-slate-800 bg-[#0D1322] px-5 py-3.5 sm:px-6">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-indigo-500/35 bg-indigo-500/15 text-indigo-300">
               <History className="h-4 w-4" />
             </div>
-            <h3 className="text-sm font-semibold text-slate-900">
+            <h3 className="text-sm font-semibold text-[#F8FAFC]">
               Earlier replies
             </h3>
           </div>
 
           <div className="p-5 sm:p-6">
             {replies.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-5 text-center text-xs text-slate-500">
+              <p className="rounded-xl border border-dashed border-slate-700 bg-[#0B1220]/70 px-4 py-5 text-center text-xs text-[#94A3B8]">
                 No client replies added yet.
               </p>
             ) : (
@@ -289,12 +288,12 @@ export default function QuestionsTab({ project, onRefreshed }) {
                 {replies.map((reply, idx) => (
                   <li
                     key={idx}
-                    className="rounded-xl border border-teal-200/70 bg-teal-50/35 p-3.5"
+                    className="rounded-xl border border-teal-500/30 bg-teal-500/10 p-3.5"
                   >
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0D9488]">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-300">
                       Reply #{idx + 1}
                     </p>
-                    <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-slate-800">
+                    <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">
                       {reply}
                     </p>
                   </li>

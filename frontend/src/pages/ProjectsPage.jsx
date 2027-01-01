@@ -18,12 +18,6 @@ import { ConfidenceRing } from '@/components/ConfidenceRing';
 import { ErrorBanner } from '@/components/StatusViews';
 import { cn, formatDate, formatRelativeTime, riskStyles } from '@/lib/utils';
 
-function riskStripeClass(level) {
-  if (level === 'High') return 'border-l-red-500';
-  if (level === 'Medium') return 'border-l-amber-500';
-  return 'border-l-emerald-500';
-}
-
 export default function ProjectsPage() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -67,10 +61,10 @@ export default function ProjectsPage() {
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
             Projects
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#94A3B8]">
             Review analyzed requests, risk levels, and editable briefs.
           </p>
         </div>
@@ -92,22 +86,22 @@ export default function ProjectsPage() {
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2].map((i) => (
             <Card key={i} className="p-5 space-y-4">
-              <div className="h-5 w-2/3 animate-pulse motion-reduce:animate-none rounded-md bg-slate-100" />
-              <div className="h-4 w-1/2 animate-pulse motion-reduce:animate-none rounded-md bg-slate-100" />
-              <div className="h-12 w-full animate-pulse motion-reduce:animate-none rounded-lg bg-slate-100" />
-              <div className="h-4 w-1/3 animate-pulse motion-reduce:animate-none rounded-md bg-slate-100" />
+              <div className="h-5 w-2/3 animate-pulse motion-reduce:animate-none rounded-md bg-slate-800" />
+              <div className="h-4 w-1/2 animate-pulse motion-reduce:animate-none rounded-md bg-slate-800" />
+              <div className="h-12 w-full animate-pulse motion-reduce:animate-none rounded-lg bg-slate-800" />
+              <div className="h-4 w-1/3 animate-pulse motion-reduce:animate-none rounded-md bg-slate-800" />
             </Card>
           ))}
         </div>
       ) : !error && projects.length === 0 ? (
-        <Card className="mt-8 flex flex-col items-center justify-center border-dashed border-slate-300 px-6 py-16 text-center shadow-none">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-200/80 bg-blue-50 text-[#2563EB]">
+        <Card className="mt-8 flex flex-col items-center justify-center border-dashed border-slate-700 px-6 py-16 text-center shadow-none">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-indigo-500/35 bg-indigo-500/15 text-indigo-300">
             <FolderOpen className="h-6 w-6" />
           </div>
-          <h2 className="mt-4 text-base font-semibold text-slate-900">
+          <h2 className="mt-4 text-base font-semibold text-[#F8FAFC]">
             No projects yet
           </h2>
-          <p className="mt-1 max-w-sm text-sm text-slate-600">
+          <p className="mt-1 max-w-sm text-sm text-[#94A3B8]">
             Paste a client request to analyze what is confirmed, unclear, or missing before you start building.
           </p>
           <div className="mt-6">
@@ -130,8 +124,8 @@ export default function ProjectsPage() {
               <Card
                 key={project.id}
                 className={cn(
-                  'group relative flex flex-col justify-between overflow-hidden border-l-4 p-5 transition-all hover:border-slate-300 hover:shadow-card-hover',
-                  riskStripeClass(riskLevel)
+                  'group relative flex flex-col justify-between overflow-hidden border-l-4 p-5 transition-all hover:border-slate-700 hover:shadow-card-hover',
+                  risk.stripe
                 )}
               >
                 <div>
@@ -140,11 +134,11 @@ export default function ProjectsPage() {
                       to={`/projects/${project.id}`}
                       className="min-w-0 flex-1 focus:outline-none"
                     >
-                      <h2 className="truncate text-[15px] font-semibold text-slate-900 group-hover:text-[#2563EB] transition-colors">
+                      <h2 className="truncate text-[15px] font-semibold text-[#F8FAFC] transition-colors group-hover:text-indigo-300">
                         {project.name}
                       </h2>
-                      <div className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
-                        <User className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <div className="mt-1 flex items-center gap-1.5 text-xs text-[#94A3B8]">
+                        <User className="h-3.5 w-3.5 shrink-0 text-slate-500" />
                         <span className="truncate">
                           {project.client || 'No client specified'}
                         </span>
@@ -154,7 +148,7 @@ export default function ProjectsPage() {
                     <button
                       type="button"
                       onClick={() => setPendingDelete(project)}
-                      className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600"
+                      className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-red-500/15 hover:text-red-300"
                       aria-label={`Delete ${project.name}`}
                       title="Delete project"
                     >
@@ -162,9 +156,9 @@ export default function ProjectsPage() {
                     </button>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/75 px-3.5 py-3">
+                  <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0B1220] px-3.5 py-3">
                     <div>
-                      <span className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                      <span className="text-[11px] font-medium uppercase tracking-wider text-[#94A3B8]">
                         Risk level
                       </span>
                       <div className="mt-1">
@@ -176,7 +170,7 @@ export default function ProjectsPage() {
                     </div>
 
                     <div className="flex items-center gap-2.5">
-                      <span className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                      <span className="text-[11px] font-medium uppercase tracking-wider text-[#94A3B8]">
                         Confidence
                       </span>
                       <ConfidenceRing value={confidence} size={46} strokeWidth={5} />
@@ -184,20 +178,20 @@ export default function ProjectsPage() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3.5 text-xs text-slate-500">
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-800/80 pt-3.5 text-xs text-[#94A3B8]">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className="inline-flex items-center gap-1">
-                      <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                      <Calendar className="h-3.5 w-3.5 text-slate-500" />
                       {formatDate(project.deadline)}
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5 text-slate-400" />
+                      <Clock className="h-3.5 w-3.5 text-slate-500" />
                       {formatRelativeTime(project.updated_at)}
                     </span>
                   </div>
                   <Link
                     to={`/projects/${project.id}`}
-                    className="inline-flex items-center gap-1 font-semibold text-[#2563EB] hover:underline shrink-0"
+                    className="inline-flex items-center gap-1 font-semibold text-indigo-300 hover:text-indigo-200 hover:underline shrink-0"
                   >
                     Open
                     <ArrowRight className="h-3.5 w-3.5" />

@@ -28,7 +28,7 @@ function HighlightedText({ text, entries }) {
   );
 
   return (
-    <p className="whitespace-pre-wrap text-[14.5px] leading-[1.8] text-slate-800">
+    <p className="whitespace-pre-wrap text-[14.5px] leading-[1.8] text-slate-200">
       {segments.map((seg, i) => {
         if (!seg.type) return <React.Fragment key={i}>{seg.text}</React.Fragment>;
         const cls =
@@ -49,12 +49,12 @@ function HighlightedText({ text, entries }) {
 
 function StatusIcon({ status, className }) {
   if (status === 'confirmed') {
-    return <CheckCircle2 className={cn('h-3.5 w-3.5 text-emerald-700', className)} />;
+    return <CheckCircle2 className={cn('h-3.5 w-3.5 text-emerald-400', className)} />;
   }
   if (status === 'unclear') {
-    return <HelpCircle className={cn('h-3.5 w-3.5 text-amber-700', className)} />;
+    return <HelpCircle className={cn('h-3.5 w-3.5 text-amber-400', className)} />;
   }
-  return <CircleSlash className={cn('h-3.5 w-3.5 text-red-700', className)} />;
+  return <CircleSlash className={cn('h-3.5 w-3.5 text-red-400', className)} />;
 }
 
 export default function AnalysisTab({ project }) {
@@ -110,51 +110,51 @@ export default function AnalysisTab({ project }) {
 
   return (
     <div className="space-y-6">
-      {/* 5 Summary cards: Confirmed, Unclear, Missing, Risk, Confidence */}
+      {/* 5 Summary cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <Card className="border-t-[3px] border-t-emerald-500 p-4 transition-shadow hover:shadow-card-hover">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-800">
+            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
               Confirmed
             </span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-500/35 bg-emerald-500/15 text-emerald-400">
               <CheckCircle2 className="h-4 w-4" />
             </div>
           </div>
-          <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-slate-900">
+          <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-[#F8FAFC]">
             {confirmedItems.length}
           </p>
-          <p className="mt-1 text-xs text-slate-500">Verified quotes</p>
+          <p className="mt-1 text-xs text-[#94A3B8]">Verified quotes</p>
         </Card>
 
         <Card className="border-t-[3px] border-t-amber-500 p-4 transition-shadow hover:shadow-card-hover">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-amber-800">
+            <span className="text-xs font-semibold uppercase tracking-wider text-amber-300">
               Unclear
             </span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-amber-700 border border-amber-200/80">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-amber-500/35 bg-amber-500/15 text-amber-400">
               <HelpCircle className="h-4 w-4" />
             </div>
           </div>
-          <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-slate-900">
+          <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-[#F8FAFC]">
             {unclearItems.length}
           </p>
-          <p className="mt-1 text-xs text-slate-500">Needs specifics</p>
+          <p className="mt-1 text-xs text-[#94A3B8]">Needs specifics</p>
         </Card>
 
         <Card className="border-t-[3px] border-t-red-500 p-4 transition-shadow hover:shadow-card-hover">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-red-800">
+            <span className="text-xs font-semibold uppercase tracking-wider text-red-300">
               Missing
             </span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-red-50 text-red-700 border border-red-200/80">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-red-500/35 bg-red-500/15 text-red-400">
               <CircleSlash className="h-4 w-4" />
             </div>
           </div>
-          <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-slate-900">
+          <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-[#F8FAFC]">
             {missingFields.length}
           </p>
-          <p className="mt-1 text-xs text-slate-500">Of 10 fields</p>
+          <p className="mt-1 text-xs text-[#94A3B8]">Of 10 fields</p>
         </Card>
 
         <Card
@@ -181,43 +181,43 @@ export default function AnalysisTab({ project }) {
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <p className="text-2xl font-semibold tracking-tight text-slate-900">
+            <p className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
               {risk.level}
             </p>
-            <span className="text-xs font-medium tabular-nums text-slate-500">
+            <span className="text-xs font-medium tabular-nums text-[#94A3B8]">
               {risk.score} pts
             </span>
           </div>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#94A3B8]">
             {riskReasons.length} {riskReasons.length === 1 ? 'reason' : 'reasons'}
           </p>
         </Card>
 
-        <Card className="col-span-2 sm:col-span-1 border-t-[3px] border-t-[#2563EB] p-4 transition-shadow hover:shadow-card-hover">
+        <Card className="col-span-2 sm:col-span-1 border-t-[3px] border-t-[#6366F1] p-4 transition-shadow hover:shadow-card-hover">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
               Confidence
             </span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-blue-200/80 bg-blue-50 text-[#2563EB]">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-indigo-500/35 bg-indigo-500/15 text-indigo-300">
               <Gauge className="h-4 w-4" />
             </div>
           </div>
-          <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-slate-900">
+          <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-[#F8FAFC]">
             {confidence}%
           </p>
-          <p className="mt-1 text-xs text-slate-500">Rule-based score</p>
+          <p className="mt-1 text-xs text-[#94A3B8]">Rule-based score</p>
         </Card>
       </div>
 
-      {/* Confidence Ring + Risk reasons detail */}
+      {/* Confidence Ring + Risk reasons */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <Card className="flex flex-col items-center justify-center p-6 sm:flex-row sm:justify-start sm:gap-6 lg:col-span-4">
           <ConfidenceRing value={confidence} size={104} strokeWidth={9} />
           <div className="mt-4 text-center sm:mt-0 sm:text-left">
-            <h2 className="text-sm font-semibold text-slate-900">
+            <h2 className="text-sm font-semibold text-[#F8FAFC]">
               Brief confidence
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
               Computed from the 10 brief fields verified against exact quotes from the request.
             </p>
           </div>
@@ -235,12 +235,12 @@ export default function AnalysisTab({ project }) {
                 <ShieldAlert className={cn('h-4 w-4', rStyle.text)} />
               </div>
               <div>
-                <h2 className="text-sm font-semibold text-slate-900">
+                <h2 className="text-sm font-semibold text-[#F8FAFC]">
                   Risk breakdown
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#94A3B8]">
                   Total score:{' '}
-                  <span className="font-semibold tabular-nums text-slate-700">
+                  <span className="font-semibold tabular-nums text-[#F8FAFC]">
                     {risk.score} pts
                   </span>
                 </p>
@@ -253,7 +253,7 @@ export default function AnalysisTab({ project }) {
           </div>
 
           {riskReasons.length === 0 ? (
-            <div className="mt-4 rounded-xl border border-emerald-200/80 bg-emerald-50/50 px-4 py-3 text-sm text-emerald-900">
+            <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
               No risk penalties triggered. Requirements look well defined.
             </div>
           ) : (
@@ -261,9 +261,9 @@ export default function AnalysisTab({ project }) {
               {riskReasons.map((r, i) => (
                 <li
                   key={i}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-2.5 text-sm"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-slate-800 bg-[#0B1220] px-3.5 py-2.5 text-sm"
                 >
-                  <span className="text-slate-700">{r.reason}</span>
+                  <span className="text-slate-200">{r.reason}</span>
                   <span
                     className={cn(
                       'shrink-0 rounded-full border px-2 py-0.5 text-xs font-semibold tabular-nums',
@@ -281,27 +281,27 @@ export default function AnalysisTab({ project }) {
 
       {/* Original request (always visible with highlighted quotes) */}
       <Card className="overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/70 px-5 py-3.5 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-[#0D1322] px-5 py-3.5 sm:px-6">
           <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-blue-200/80 bg-blue-50 text-[#2563EB]">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-indigo-500/35 bg-indigo-500/15 text-indigo-300">
               <Quote className="h-3.5 w-3.5" />
             </div>
-            <h2 className="text-sm font-semibold text-slate-900">
+            <h2 className="text-sm font-semibold text-[#F8FAFC]">
               Original request
             </h2>
           </div>
-          <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-700">
+          <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-300">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
               Confirmed quote
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <HelpCircle className="h-3.5 w-3.5 text-amber-600" />
+              <HelpCircle className="h-3.5 w-3.5 text-amber-400" />
               Unclear quote
             </span>
             {contradictions.length > 0 && (
               <span className="inline-flex items-center gap-1.5">
-                <AlertTriangle className="h-3.5 w-3.5 text-red-600" />
+                <AlertTriangle className="h-3.5 w-3.5 text-red-400" />
                 Contradiction
               </span>
             )}
@@ -309,7 +309,7 @@ export default function AnalysisTab({ project }) {
         </div>
 
         <div className="p-5 sm:p-6 space-y-4">
-          <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 sm:p-5">
+          <div className="rounded-xl border border-slate-800 bg-[#0B1220] p-4 sm:p-5">
             <HighlightedText
               text={project.request_text}
               entries={highlightEntries}
@@ -317,17 +317,17 @@ export default function AnalysisTab({ project }) {
           </div>
 
           {replies.length > 0 && (
-            <div className="space-y-2 border-t border-slate-100 pt-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0D9488]">
+            <div className="space-y-2 border-t border-slate-800 pt-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-teal-300">
                 Client replies included in this analysis ({replies.length})
               </p>
               <div className="space-y-2">
                 {replies.map((reply, idx) => (
                   <div
                     key={idx}
-                    className="rounded-lg border border-teal-200/70 bg-teal-50/40 px-4 py-3"
+                    className="rounded-lg border border-teal-500/30 bg-teal-500/10 px-4 py-3"
                   >
-                    <p className="mb-1 text-[11px] font-semibold text-[#0D9488]">
+                    <p className="mb-1 text-[11px] font-semibold text-teal-300">
                       Reply #{idx + 1}
                     </p>
                     <HighlightedText text={reply} entries={highlightEntries} />
@@ -339,46 +339,46 @@ export default function AnalysisTab({ project }) {
         </div>
       </Card>
 
-      {/* Confirmed / Unclear / Missing columns with tinted headers */}
+      {/* Confirmed / Unclear / Missing columns */}
       <section aria-label="Requirement breakdown">
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
           {/* Confirmed column */}
-          <Card className="flex flex-col overflow-hidden border-emerald-200">
-            <div className="flex items-center justify-between border-b border-emerald-200/80 bg-emerald-100/70 px-4 py-3.5">
+          <Card className="flex flex-col overflow-hidden border-emerald-500/30">
+            <div className="flex items-center justify-between border-b border-emerald-500/25 bg-emerald-500/15 px-4 py-3.5">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-700" />
-                <h3 className="text-sm font-semibold text-emerald-950">
+                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                <h3 className="text-sm font-semibold text-emerald-200">
                   Confirmed
                 </h3>
               </div>
-              <span className="rounded-full border border-emerald-300/80 bg-white px-2.5 py-0.5 text-xs font-semibold tabular-nums text-emerald-800">
+              <span className="rounded-full border border-emerald-500/40 bg-[#0B1220] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-emerald-300">
                 {confirmedItems.length}
               </span>
             </div>
             <div className="flex-1 space-y-3 p-4">
               {confirmedItems.length === 0 ? (
-                <p className="py-4 text-center text-xs text-slate-500">
+                <p className="py-4 text-center text-xs text-[#94A3B8]">
                   No requirements confirmed yet.
                 </p>
               ) : (
                 confirmedItems.map((item, i) => (
                   <div
                     key={i}
-                    className="rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-3.5"
+                    className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-3.5"
                   >
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-800">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
                       {formatFieldLabel(item.field)}
                     </span>
-                    <p className="mt-1 text-sm font-medium text-slate-900">
+                    <p className="mt-1 text-sm font-medium text-[#F8FAFC]">
                       {item.value}
                     </p>
                     {item.quote && (
-                      <blockquote className="mt-2 border-l-2 border-emerald-500 pl-2.5 text-xs italic text-slate-700">
+                      <blockquote className="mt-2 border-l-2 border-emerald-400 pl-2.5 text-xs italic text-[#94A3B8]">
                         &ldquo;{item.quote}&rdquo;
                       </blockquote>
                     )}
                     {item.reason && (
-                      <p className="mt-2 text-xs text-slate-600">{item.reason}</p>
+                      <p className="mt-2 text-xs text-slate-400">{item.reason}</p>
                     )}
                   </div>
                 ))
@@ -387,40 +387,40 @@ export default function AnalysisTab({ project }) {
           </Card>
 
           {/* Unclear column */}
-          <Card className="flex flex-col overflow-hidden border-amber-200">
-            <div className="flex items-center justify-between border-b border-amber-200/80 bg-amber-100/75 px-4 py-3.5">
+          <Card className="flex flex-col overflow-hidden border-amber-500/30">
+            <div className="flex items-center justify-between border-b border-amber-500/25 bg-amber-500/15 px-4 py-3.5">
               <div className="flex items-center gap-2">
-                <HelpCircle className="h-4 w-4 text-amber-700" />
-                <h3 className="text-sm font-semibold text-amber-950">Unclear</h3>
+                <HelpCircle className="h-4 w-4 text-amber-400" />
+                <h3 className="text-sm font-semibold text-amber-200">Unclear</h3>
               </div>
-              <span className="rounded-full border border-amber-300/80 bg-white px-2.5 py-0.5 text-xs font-semibold tabular-nums text-amber-800">
+              <span className="rounded-full border border-amber-500/40 bg-[#0B1220] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-amber-300">
                 {unclearItems.length}
               </span>
             </div>
             <div className="flex-1 space-y-3 p-4">
               {unclearItems.length === 0 ? (
-                <p className="py-4 text-center text-xs text-slate-500">
+                <p className="py-4 text-center text-xs text-[#94A3B8]">
                   No unclear statements flagged.
                 </p>
               ) : (
                 unclearItems.map((item, i) => (
                   <div
                     key={i}
-                    className="rounded-xl border border-amber-200/80 bg-amber-50/40 p-3.5"
+                    className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-3.5"
                   >
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-800">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
                       {formatFieldLabel(item.field)}
                     </span>
-                    <p className="mt-1 text-sm font-medium text-slate-900">
+                    <p className="mt-1 text-sm font-medium text-[#F8FAFC]">
                       {item.value}
                     </p>
                     {item.quote && (
-                      <blockquote className="mt-2 border-l-2 border-amber-500 pl-2.5 text-xs italic text-slate-700">
+                      <blockquote className="mt-2 border-l-2 border-amber-400 pl-2.5 text-xs italic text-[#94A3B8]">
                         &ldquo;{item.quote}&rdquo;
                       </blockquote>
                     )}
                     {item.reason && (
-                      <p className="mt-2 text-xs text-amber-900">{item.reason}</p>
+                      <p className="mt-2 text-xs text-amber-200/90">{item.reason}</p>
                     )}
                   </div>
                 ))
@@ -429,32 +429,32 @@ export default function AnalysisTab({ project }) {
           </Card>
 
           {/* Missing column */}
-          <Card className="flex flex-col overflow-hidden border-red-200">
-            <div className="flex items-center justify-between border-b border-red-200/80 bg-red-100/70 px-4 py-3.5">
+          <Card className="flex flex-col overflow-hidden border-red-500/30">
+            <div className="flex items-center justify-between border-b border-red-500/25 bg-red-500/15 px-4 py-3.5">
               <div className="flex items-center gap-2">
-                <CircleSlash className="h-4 w-4 text-red-700" />
-                <h3 className="text-sm font-semibold text-red-950">Missing</h3>
+                <CircleSlash className="h-4 w-4 text-red-400" />
+                <h3 className="text-sm font-semibold text-red-200">Missing</h3>
               </div>
-              <span className="rounded-full border border-red-300/80 bg-white px-2.5 py-0.5 text-xs font-semibold tabular-nums text-red-800">
+              <span className="rounded-full border border-red-500/40 bg-[#0B1220] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-red-300">
                 {missingFields.length}
               </span>
             </div>
             <div className="flex-1 space-y-2.5 p-4">
               {missingFields.length === 0 ? (
-                <p className="py-4 text-center text-xs text-slate-500">
+                <p className="py-4 text-center text-xs text-[#94A3B8]">
                   Every brief field has been mentioned.
                 </p>
               ) : (
                 missingFields.map((fieldKey) => (
                   <div
                     key={fieldKey}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-red-200/80 bg-red-50/40 px-3.5 py-3"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-red-500/25 bg-red-500/5 px-3.5 py-3"
                   >
                     <div>
-                      <p className="text-sm font-medium text-slate-900">
+                      <p className="text-sm font-medium text-[#F8FAFC]">
                         {formatFieldLabel(fieldKey)}
                       </p>
-                      <p className="mt-0.5 text-xs text-red-800">
+                      <p className="mt-0.5 text-xs text-red-300/90">
                         Not mentioned in request
                       </p>
                     </div>
@@ -473,14 +473,14 @@ export default function AnalysisTab({ project }) {
       {/* 10-field status grid */}
       <Card className="p-6">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-indigo-200/80 bg-indigo-50 text-[#4F46E5]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-indigo-500/35 bg-indigo-500/15 text-indigo-300">
             <LayoutGrid className="h-4 w-4" />
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">
+            <h2 className="text-sm font-semibold text-[#F8FAFC]">
               10-field brief coverage
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#94A3B8]">
               Status of every required brief section derived from quote-verified analysis.
             </p>
           </div>
@@ -509,7 +509,7 @@ export default function AnalysisTab({ project }) {
                     {st.label}
                   </span>
                 </div>
-                <p className="mt-1.5 text-sm font-semibold text-slate-900">
+                <p className="mt-1.5 text-sm font-semibold text-[#F8FAFC]">
                   {formatFieldLabel(key)}
                 </p>
               </div>
@@ -523,10 +523,10 @@ export default function AnalysisTab({ project }) {
         <Card className="p-6">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-200/80 bg-teal-50 text-[#0D9488]">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-500/35 bg-teal-500/15 text-teal-300">
                 <ScanSearch className="h-4 w-4" />
               </div>
-              <h2 className="text-sm font-semibold text-slate-900">
+              <h2 className="text-sm font-semibold text-[#F8FAFC]">
                 Vague terms detected
               </h2>
             </div>
@@ -536,20 +536,20 @@ export default function AnalysisTab({ project }) {
           </div>
 
           {vagueTerms.length === 0 ? (
-            <p className="mt-4 rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-5 text-center text-sm text-slate-500">
+            <p className="mt-4 rounded-xl border border-slate-800 bg-[#0B1220] px-4 py-5 text-center text-sm text-[#94A3B8]">
               No vague wording detected in the request.
             </p>
           ) : (
-            <div className="mt-4 divide-y divide-slate-100 rounded-xl border border-slate-200/80">
+            <div className="mt-4 divide-y divide-slate-800 rounded-xl border border-slate-800 bg-[#0B1220]">
               {vagueTerms.map((v, i) => (
                 <div
                   key={i}
                   className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm"
                 >
-                  <span className="inline-flex items-center rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-medium text-amber-900">
+                  <span className="inline-flex items-center rounded-md border border-amber-500/35 bg-amber-500/15 px-2 py-0.5 font-medium text-amber-200">
                     &ldquo;{v.term}&rdquo;
                   </span>
-                  <span className="text-xs text-slate-600">{v.why}</span>
+                  <span className="text-xs text-[#94A3B8]">{v.why}</span>
                 </div>
               ))}
             </div>
@@ -559,10 +559,10 @@ export default function AnalysisTab({ project }) {
         <Card className="p-6">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-indigo-200/80 bg-indigo-50 text-[#4F46E5]">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-indigo-500/35 bg-indigo-500/15 text-indigo-300">
                 <AlertTriangle className="h-4 w-4" />
               </div>
-              <h2 className="text-sm font-semibold text-slate-900">
+              <h2 className="text-sm font-semibold text-[#F8FAFC]">
                 Contradictions
               </h2>
             </div>
@@ -572,7 +572,7 @@ export default function AnalysisTab({ project }) {
           </div>
 
           {contradictions.length === 0 ? (
-            <p className="mt-4 rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-5 text-center text-sm text-slate-500">
+            <p className="mt-4 rounded-xl border border-slate-800 bg-[#0B1220] px-4 py-5 text-center text-sm text-[#94A3B8]">
               No contradicting statements found.
             </p>
           ) : (
@@ -580,18 +580,18 @@ export default function AnalysisTab({ project }) {
               {contradictions.map((c, i) => (
                 <div
                   key={i}
-                  className="rounded-xl border border-red-200/80 bg-red-50/40 p-4 space-y-2.5"
+                  className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 space-y-2.5"
                 >
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <blockquote className="rounded-lg border border-red-200/60 bg-white px-3 py-2 text-xs italic text-slate-700">
+                    <blockquote className="rounded-lg border border-red-500/25 bg-[#0B1220] px-3 py-2 text-xs italic text-slate-200">
                       &ldquo;{c.quote_a}&rdquo;
                     </blockquote>
-                    <blockquote className="rounded-lg border border-red-200/60 bg-white px-3 py-2 text-xs italic text-slate-700">
+                    <blockquote className="rounded-lg border border-red-500/25 bg-[#0B1220] px-3 py-2 text-xs italic text-slate-200">
                       &ldquo;{c.quote_b}&rdquo;
                     </blockquote>
                   </div>
                   {c.note && (
-                    <p className="text-xs font-medium text-red-900">{c.note}</p>
+                    <p className="text-xs font-medium text-red-200">{c.note}</p>
                   )}
                 </div>
               ))}

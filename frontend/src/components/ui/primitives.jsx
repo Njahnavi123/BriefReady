@@ -3,18 +3,17 @@ import { cva } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 motion-safe:active:scale-[0.99]',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090D16] disabled:pointer-events-none disabled:opacity-50 motion-safe:active:scale-[0.99]',
   {
     variants: {
       variant: {
-        default:
-          'bg-[#2563EB] text-white shadow-primary hover:bg-[#1D4ED8]',
+        default: 'bg-[#6366F1] text-white shadow-primary hover:bg-[#4F46E5]',
         secondary:
-          'bg-slate-100 text-slate-900 hover:bg-slate-200/80 border border-slate-200/70',
+          'bg-slate-800/90 text-[#F8FAFC] hover:bg-slate-700/90 border border-slate-700/80',
         outline:
-          'border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 hover:border-slate-300 shadow-[0_1px_2px_rgba(15,23,42,0.03)]',
-        ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
-        destructive: 'bg-red-600 text-white shadow-sm hover:bg-red-700',
+          'border border-slate-700/90 bg-[#111827] text-[#F8FAFC] hover:bg-slate-800/90 hover:border-slate-600',
+        ghost: 'text-[#94A3B8] hover:bg-slate-800/80 hover:text-[#F8FAFC]',
+        destructive: 'bg-red-600 text-white shadow-sm hover:bg-red-500',
       },
       size: {
         default: 'h-9 px-4 py-2',
@@ -45,7 +44,7 @@ export const Card = React.forwardRef(({ className, ...props }, ref) => (
   <div
     ref={ref}
     className={cn(
-      'rounded-xl border border-slate-200/90 bg-white text-slate-900 shadow-card',
+      'rounded-xl border border-slate-800/90 bg-[#111827] text-[#F8FAFC] shadow-card',
       className
     )}
     {...props}
@@ -55,14 +54,14 @@ Card.displayName = 'Card';
 
 export const Badge = ({ className, variant = 'secondary', ...props }) => {
   const variants = {
-    default: 'border-blue-200 bg-blue-50 text-[#2563EB]',
-    indigo: 'border-indigo-200 bg-indigo-50 text-[#4F46E5]',
-    teal: 'border-teal-200 bg-teal-50 text-[#0D9488]',
-    secondary: 'border-slate-200 bg-slate-100 text-slate-700',
-    success: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-    warning: 'border-amber-200 bg-amber-50 text-amber-800',
-    danger: 'border-red-200 bg-red-50 text-red-800',
-    outline: 'border-slate-200 bg-white text-slate-600',
+    default: 'border-indigo-500/35 bg-indigo-500/15 text-indigo-300',
+    indigo: 'border-indigo-500/35 bg-indigo-500/15 text-indigo-300',
+    teal: 'border-teal-500/35 bg-teal-500/15 text-teal-300',
+    secondary: 'border-slate-700/90 bg-slate-800/80 text-slate-300',
+    success: 'border-emerald-500/35 bg-emerald-500/15 text-emerald-300',
+    warning: 'border-amber-500/35 bg-amber-500/15 text-amber-300',
+    danger: 'border-red-500/35 bg-red-500/15 text-red-300',
+    outline: 'border-slate-700/90 bg-transparent text-[#94A3B8]',
   };
   return (
     <span
@@ -80,7 +79,7 @@ export const Input = React.forwardRef(({ className, ...props }, ref) => (
   <input
     ref={ref}
     className={cn(
-      'flex h-10 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus-visible:outline-none focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-50',
+      'flex h-10 w-full rounded-lg border border-slate-700/90 bg-[#0B1220] px-3.5 py-2 text-sm text-[#F8FAFC] placeholder:text-slate-500 transition-colors focus-visible:outline-none focus-visible:border-[#6366F1] focus-visible:ring-2 focus-visible:ring-[#6366F1]/30 disabled:cursor-not-allowed disabled:opacity-50',
       className
     )}
     {...props}
@@ -92,7 +91,7 @@ export const Textarea = React.forwardRef(({ className, ...props }, ref) => (
   <textarea
     ref={ref}
     className={cn(
-      'flex min-h-[100px] w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus-visible:outline-none focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-50 resize-y',
+      'flex min-h-[100px] w-full rounded-lg border border-slate-700/90 bg-[#0B1220] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-slate-500 transition-colors focus-visible:outline-none focus-visible:border-[#6366F1] focus-visible:ring-2 focus-visible:ring-[#6366F1]/30 disabled:cursor-not-allowed disabled:opacity-50 resize-y',
       className
     )}
     {...props}
@@ -102,7 +101,7 @@ Textarea.displayName = 'Textarea';
 
 export const Label = ({ className, ...props }) => (
   <label
-    className={cn('text-sm font-medium text-slate-700 leading-none', className)}
+    className={cn('text-sm font-medium text-slate-200 leading-none', className)}
     {...props}
   />
 );

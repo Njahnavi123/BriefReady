@@ -26,20 +26,20 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 no-print"
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px]"
+        className="fixed inset-0 bg-black/65 backdrop-blur-[2px]"
         onClick={() => !loading && onCancel()}
       />
-      <div className="relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-modal">
+      <div className="relative z-10 w-full max-w-md rounded-2xl border border-slate-700/90 bg-[#111827] p-6 shadow-modal">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 className="text-base font-semibold text-slate-900">{title}</h3>
+            <h3 className="text-base font-semibold text-[#F8FAFC]">{title}</h3>
             {description && (
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#94A3B8]">
                 {description}
               </p>
             )}
@@ -48,7 +48,7 @@ export function ConfirmDialog({
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
+            className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-100 disabled:opacity-50"
             aria-label="Close"
           >
             <X className="h-4 w-4" />
@@ -60,7 +60,7 @@ export function ConfirmDialog({
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="inline-flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50"
+            className="inline-flex h-9 items-center justify-center rounded-lg border border-slate-700 bg-[#0B1220] px-4 text-sm font-medium text-slate-200 transition-colors hover:bg-slate-800 disabled:opacity-50"
           >
             {cancelLabel}
           </button>
@@ -69,10 +69,10 @@ export function ConfirmDialog({
             onClick={onConfirm}
             disabled={loading}
             className={cn(
-              'inline-flex h-9 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium text-white shadow-sm transition-colors disabled:opacity-50',
+              'inline-flex h-9 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold text-white shadow-sm transition-colors disabled:opacity-50',
               destructive
-                ? 'bg-red-600 hover:bg-red-700'
-                : 'bg-[#2563EB] hover:bg-blue-700'
+                ? 'bg-red-600 hover:bg-red-500'
+                : 'bg-[#6366F1] hover:bg-[#4F46E5]'
             )}
           >
             {confirmLabel}

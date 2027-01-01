@@ -7,10 +7,13 @@ export default {
         sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },
       colors: {
-        brand: {
-          blue: '#2563EB',
-          indigo: '#4F46E5',
-          teal: '#0D9488',
+        midnight: {
+          bg: '#090D16',
+          card: '#111827',
+          elevated: '#161F33',
+          border: '#1F2937',
+          indigo: '#6366F1',
+          teal: '#14B8A6',
         },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
@@ -48,10 +51,10 @@ export default {
         sm: 'calc(var(--radius) - 4px)',
       },
       boxShadow: {
-        card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03)',
-        'card-hover': '0 6px 20px rgba(37, 99, 235, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04)',
-        modal: '0 20px 50px -12px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.06)',
-        primary: '0 1px 2px rgba(37, 99, 235, 0.25), 0 4px 12px rgba(37, 99, 235, 0.16)',
+        card: '0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px -8px rgba(0, 0, 0, 0.45)',
+        'card-hover': '0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 30px -10px rgba(99, 102, 241, 0.22)',
+        modal: '0 24px 64px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(148, 163, 184, 0.12)',
+        primary: '0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px -6px rgba(99, 102, 241, 0.55)',
       },
       keyframes: {
         'pulse-soft': {

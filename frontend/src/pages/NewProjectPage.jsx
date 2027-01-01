@@ -24,7 +24,6 @@ export default function NewProjectPage() {
   const [error, setError] = useState('');
   const [touched, setTouched] = useState(false);
 
-  // Support "Try demo" navigation state
   useEffect(() => {
     if (location.state?.request_text) {
       setRequestText(location.state.request_text);
@@ -89,17 +88,17 @@ export default function NewProjectPage() {
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
       <Link
         to="/projects"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to projects
       </Link>
 
       <div className="mt-4">
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
           New project
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-[#94A3B8]">
           Paste the client&apos;s raw message. BriefReady will separate confirmed facts from unclear and missing requirements.
         </p>
       </div>
@@ -121,9 +120,9 @@ export default function NewProjectPage() {
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
               <Label htmlFor="project-name">
-                Project name <span className="text-red-500">*</span>
+                Project name <span className="text-red-400">*</span>
               </Label>
-              <span className="text-xs tabular-nums text-slate-400">
+              <span className="text-xs tabular-nums text-[#94A3B8]">
                 {name.length}/{NAME_MAX}
               </span>
             </div>
@@ -136,14 +135,14 @@ export default function NewProjectPage() {
               disabled={submitting}
               required
             />
-            {nameError && <p className="text-xs text-red-600">{nameError}</p>}
+            {nameError && <p className="text-xs text-red-400">{nameError}</p>}
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <Label htmlFor="client-name">Client</Label>
-                <span className="text-xs tabular-nums text-slate-400">
+                <span className="text-xs tabular-nums text-[#94A3B8]">
                   {client.length}/{CLIENT_MAX}
                 </span>
               </div>
@@ -155,7 +154,7 @@ export default function NewProjectPage() {
                 maxLength={CLIENT_MAX}
                 disabled={submitting}
               />
-              {clientError && <p className="text-xs text-red-600">{clientError}</p>}
+              {clientError && <p className="text-xs text-red-400">{clientError}</p>}
             </div>
 
             <div className="space-y-2">
@@ -173,7 +172,7 @@ export default function NewProjectPage() {
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <Label htmlFor="request-text">
-                Client request <span className="text-red-500">*</span>
+                Client request <span className="text-red-400">*</span>
               </Label>
               <button
                 type="button"
@@ -182,7 +181,7 @@ export default function NewProjectPage() {
                   setRequestText(DEMO_REQUEST);
                   if (!name.trim()) setName('Ecommerce Website');
                 }}
-                className="text-xs font-medium text-[#2563EB] hover:underline disabled:opacity-50"
+                className="text-xs font-medium text-indigo-300 hover:text-indigo-200 hover:underline disabled:opacity-50"
               >
                 Fill demo request
               </button>
@@ -199,17 +198,17 @@ export default function NewProjectPage() {
               required
             />
             <div className="flex items-center justify-between gap-2 text-xs">
-              <span className={cn(reqError ? 'text-red-600' : 'text-slate-500')}>
+              <span className={cn(reqError ? 'text-red-400' : 'text-[#94A3B8]')}>
                 {reqError || 'Minimum 10 characters'}
               </span>
               <span
                 className={cn(
                   'tabular-nums font-medium',
                   reqLen > REQ_MAX
-                    ? 'text-red-600'
+                    ? 'text-red-400'
                     : trimmedReq.length >= REQ_MIN
-                    ? 'text-slate-500'
-                    : 'text-slate-400'
+                    ? 'text-slate-300'
+                    : 'text-slate-500'
                 )}
               >
                 {reqLen.toLocaleString()} / {REQ_MAX.toLocaleString()}
@@ -217,8 +216,8 @@ export default function NewProjectPage() {
             </div>
           </div>
 
-          <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-slate-500">
+          <div className="flex flex-col-reverse gap-3 border-t border-slate-800 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-[#94A3B8]">
               First analysis can take over a minute while the backend initializes.
             </p>
             <Button

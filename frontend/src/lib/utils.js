@@ -48,9 +48,25 @@ export function formatDate(value) {
   });
 }
 
+export function formatDateTime(value) {
+  if (!value) return '—';
+  const normalized =
+    typeof value === 'string' && value.includes('T') && !/[zZ]|[+-]\d{2}:\d{2}$/.test(value)
+      ? `${value}Z`
+      : value;
+  const date = new Date(normalized);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+
 export function formatRelativeTime(value) {
   if (!value) return '—';
-  // Ensure UTC timestamps without trailing Z still parse cleanly
   const normalized =
     typeof value === 'string' && value.includes('T') && !/[zZ]|[+-]\d{2}:\d{2}$/.test(value)
       ? `${value}Z`
@@ -72,28 +88,31 @@ export function formatRelativeTime(value) {
 export function riskStyles(level) {
   if (level === 'High') {
     return {
-      badge: 'bg-red-50 text-red-700 border-red-200',
-      dot: 'bg-red-500',
-      text: 'text-red-700',
+      badge: 'bg-red-500/15 text-red-300 border-red-500/35',
+      dot: 'bg-red-400',
+      text: 'text-red-300',
       bar: 'bg-red-500',
-      soft: 'bg-red-50/70 border-red-200/80',
+      soft: 'bg-red-500/10 border-red-500/30',
+      stripe: 'border-l-red-500',
     };
   }
   if (level === 'Medium') {
     return {
-      badge: 'bg-amber-50 text-amber-700 border-amber-200',
-      dot: 'bg-amber-500',
-      text: 'text-amber-700',
+      badge: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+      dot: 'bg-amber-400',
+      text: 'text-amber-300',
       bar: 'bg-amber-500',
-      soft: 'bg-amber-50/70 border-amber-200/80',
+      soft: 'bg-amber-500/10 border-amber-500/30',
+      stripe: 'border-l-amber-500',
     };
   }
   return {
-    badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    dot: 'bg-emerald-500',
-    text: 'text-emerald-700',
+    badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
+    dot: 'bg-emerald-400',
+    text: 'text-emerald-300',
     bar: 'bg-emerald-500',
-    soft: 'bg-emerald-50/70 border-emerald-200/80',
+    soft: 'bg-emerald-500/10 border-emerald-500/30',
+    stripe: 'border-l-emerald-500',
   };
 }
 
@@ -101,34 +120,30 @@ export function fieldStatusStyles(status) {
   if (status === 'confirmed') {
     return {
       label: 'Confirmed',
-      badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      card: 'border-emerald-200/90 bg-emerald-50/50',
-      dot: 'bg-emerald-500',
-      text: 'text-emerald-700',
+      badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
+      card: 'border-emerald-500/30 bg-emerald-500/10',
+      dot: 'bg-emerald-400',
+      text: 'text-emerald-300',
     };
   }
   if (status === 'unclear') {
     return {
       label: 'Unclear',
-      badge: 'bg-amber-50 text-amber-700 border-amber-200',
-      card: 'border-amber-200/90 bg-amber-50/50',
-      dot: 'bg-amber-500',
-      text: 'text-amber-700',
+      badge: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+      card: 'border-amber-500/30 bg-amber-500/10',
+      dot: 'bg-amber-400',
+      text: 'text-amber-300',
     };
   }
   return {
     label: 'Missing',
-    badge: 'bg-red-50 text-red-700 border-red-200',
-    card: 'border-red-200/90 bg-red-50/50',
-    dot: 'bg-red-500',
-    text: 'text-red-700',
+    badge: 'bg-red-500/15 text-red-300 border-red-500/35',
+    card: 'border-red-500/30 bg-red-500/10',
+    dot: 'bg-red-400',
+    text: 'text-red-300',
   };
 }
 
-/**
- * Finds non-overlapping highlight ranges for quoted phrases inside source text.
- * Uses case-insensitive matching with whitespace flexibility matching backend `norm()`.
- */
 export function buildHighlightedSegments(text, entries) {
   if (!text) return [{ text: '', type: null }];
   const ranges = [];
@@ -158,7 +173,6 @@ export function buildHighlightedSegments(text, entries) {
 
   if (ranges.length === 0) return [{ text, type: null }];
 
-  // Prioritize contradiction > unclear > confirmed, then longer spans
   const priority = { contradiction: 3, unclear: 2, confirmed: 1 };
   ranges.sort((a, b) => {
     if (a.start !== b.start) return a.start - b.start;
@@ -172,7 +186,6 @@ export function buildHighlightedSegments(text, entries) {
     if (!prev || r.start >= prev.end) {
       merged.push(r);
     } else if (priority[r.type] > priority[prev.type] && r.end > prev.start) {
-      // Higher priority wins overlapping segment cleanly without corrupting indices
       merged[merged.length - 1] = {
         ...r,
         start: prev.start,

@@ -4,8 +4,10 @@ import {
   ArrowLeft,
   Calendar,
   Clock,
+  Cpu,
   FileEdit,
   HelpCircle,
+  History,
   SearchCheck,
   User,
 } from 'lucide-react';
@@ -15,6 +17,8 @@ import { ErrorBanner } from '@/components/StatusViews';
 import AnalysisTab from '@/components/project/AnalysisTab';
 import BriefTab from '@/components/project/BriefTab';
 import QuestionsTab from '@/components/project/QuestionsTab';
+import PlannerTab from '@/components/project/PlannerTab';
+import VersionHistoryTab from '@/components/project/VersionHistoryTab';
 import {
   BRIEF_FIELDS,
   cn,
@@ -27,6 +31,8 @@ const TABS = [
   { id: 'analysis', label: 'Analysis', icon: SearchCheck },
   { id: 'brief', label: 'Brief', icon: FileEdit },
   { id: 'questions', label: 'Questions', icon: HelpCircle },
+  { id: 'planner', label: 'Planner', icon: Cpu },
+  { id: 'history', label: 'Version history', icon: History },
 ];
 
 function extractBriefDraft(project) {
@@ -42,6 +48,7 @@ export default function ProjectPage() {
   const [project, setProject] = useState(null);
   const [draftBrief, setDraftBrief] = useState({});
   const [activeTab, setActiveTab] = useState('analysis');
+  const [versionRefreshKey, setVersionRefreshKey] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -70,7 +77,6 @@ export default function ProjectPage() {
     );
   }, [project, draftBrief]);
 
-  // Warn user before leaving browser tab with unsaved brief edits
   useEffect(() => {
     if (!isDirty) return;
     const handleBeforeUnload = (e) => {
@@ -84,19 +90,20 @@ export default function ProjectPage() {
   const handleProjectUpdated = (updated) => {
     setProject(updated);
     setDraftBrief(extractBriefDraft(updated));
+    setVersionRefreshKey((k) => k + 1);
   };
 
   if (loading) {
     return (
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 space-y-6">
-        <div className="h-4 w-28 animate-pulse rounded bg-slate-200" />
-        <div className="h-8 w-1/3 animate-pulse rounded-lg bg-slate-200" />
-        <div className="h-10 w-72 animate-pulse rounded-lg bg-slate-200" />
+        <div className="h-4 w-28 animate-pulse motion-reduce:animate-none rounded bg-slate-800" />
+        <div className="h-8 w-1/3 animate-pulse motion-reduce:animate-none rounded-lg bg-slate-800" />
+        <div className="h-10 w-80 animate-pulse motion-reduce:animate-none rounded-lg bg-slate-800" />
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <Card className="h-40 animate-pulse bg-slate-100/80 lg:col-span-4 shadow-none" />
-          <Card className="h-40 animate-pulse bg-slate-100/80 lg:col-span-8 shadow-none" />
+          <Card className="h-40 animate-pulse motion-reduce:animate-none bg-[#111827]/70 lg:col-span-4 shadow-none" />
+          <Card className="h-40 animate-pulse motion-reduce:animate-none bg-[#111827]/70 lg:col-span-8 shadow-none" />
         </div>
-        <Card className="h-48 animate-pulse bg-slate-100/80 shadow-none" />
+        <Card className="h-48 animate-pulse motion-reduce:animate-none bg-[#111827]/70 shadow-none" />
       </div>
     );
   }
@@ -106,7 +113,7 @@ export default function ProjectPage() {
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <Link
           to="/projects"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to projects
@@ -126,33 +133,33 @@ export default function ProjectPage() {
   const questionCount = project.analysis?.questions?.length ?? 0;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-9">
+    <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-9 print-reset">
       {/* Breadcrumb */}
       <Link
         to="/projects"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900"
+        className="no-print inline-flex items-center gap-1.5 text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to projects
       </Link>
 
       {/* Header */}
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <div className="no-print mt-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          <h1 className="truncate text-2xl font-semibold tracking-tight text-slate-900 sm:text-[26px]">
+          <h1 className="truncate text-2xl font-semibold tracking-tight text-[#F8FAFC] sm:text-[26px]">
             {project.name}
           </h1>
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-500">
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#94A3B8]">
             <span className="inline-flex items-center gap-1.5">
-              <User className="h-3.5 w-3.5 text-slate-400" />
+              <User className="h-3.5 w-3.5 text-slate-500" />
               {project.client || 'No client specified'}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-slate-400" />
+              <Calendar className="h-3.5 w-3.5 text-slate-500" />
               {project.deadline ? `Due ${formatDate(project.deadline)}` : 'No deadline'}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-slate-400" />
+              <Clock className="h-3.5 w-3.5 text-slate-500" />
               Updated {formatRelativeTime(project.updated_at)}
             </span>
           </div>
@@ -171,7 +178,7 @@ export default function ProjectPage() {
 
       {/* Tabs */}
       <div
-        className="mt-6 flex items-center gap-1 overflow-x-auto border-b border-slate-200"
+        className="no-print mt-6 flex items-center gap-1 overflow-x-auto border-b border-slate-800"
         role="tablist"
         aria-label="Project workspace tabs"
       >
@@ -188,15 +195,15 @@ export default function ProjectPage() {
               className={cn(
                 'relative inline-flex items-center gap-2 whitespace-nowrap px-4 py-3 text-sm font-medium transition-colors',
                 active
-                  ? 'text-[#2563EB]'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'text-[#F8FAFC]'
+                  : 'text-[#94A3B8] hover:text-[#F8FAFC]'
               )}
             >
-              <Icon className="h-4 w-4" />
+              <Icon className={cn('h-4 w-4', active ? 'text-indigo-400' : 'text-slate-500')} />
               <span>{tab.label}</span>
               {tab.id === 'brief' && isDirty && (
                 <span
-                  className="h-2 w-2 rounded-full bg-amber-500"
+                  className="h-2 w-2 rounded-full bg-amber-400"
                   title="Unsaved changes"
                 />
               )}
@@ -205,15 +212,15 @@ export default function ProjectPage() {
                   className={cn(
                     'rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums leading-none',
                     active
-                      ? 'bg-blue-50 text-[#2563EB]'
-                      : 'bg-slate-100 text-slate-600'
+                      ? 'bg-indigo-500/20 text-indigo-300'
+                      : 'bg-slate-800 text-[#94A3B8]'
                   )}
                 >
                   {questionCount}
                 </span>
               )}
               {active && (
-                <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#2563EB]" />
+                <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#6366F1]" />
               )}
             </button>
           );
@@ -221,7 +228,7 @@ export default function ProjectPage() {
       </div>
 
       {/* Tab content */}
-      <div className="mt-6">
+      <div className="mt-6 print-reset">
         {activeTab === 'analysis' && <AnalysisTab project={project} />}
         {activeTab === 'brief' && (
           <BriefTab
@@ -236,6 +243,14 @@ export default function ProjectPage() {
           <QuestionsTab
             project={project}
             onRefreshed={handleProjectUpdated}
+          />
+        )}
+        {activeTab === 'planner' && <PlannerTab projectId={project.id} />}
+        {activeTab === 'history' && (
+          <VersionHistoryTab
+            projectId={project.id}
+            refreshKey={versionRefreshKey}
+            onRestored={loadProject}
           />
         )}
       </div>

@@ -1,13 +1,23 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FolderKanban, Plus } from 'lucide-react';
-import { Button } from '@/components/ui/primitives';
+import { FolderKanban, Home, Menu, PlusCircle, X } from 'lucide-react';
+import { MentorDrawer } from '@/components/MentorDrawer';
 import { cn } from '@/lib/utils';
 
-export function BrandLogo() {
+const NAV_ITEMS = [
+  { to: '/', label: 'Home', icon: Home },
+  { to: '/projects', label: 'Projects', icon: FolderKanban },
+  { to: '/new', label: 'New project', icon: PlusCircle },
+];
+
+export function BrandLogo({ onClick }) {
   return (
-    <Link to="/" className="inline-flex items-center gap-2.5 group focus:outline-none">
-      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#2563EB] to-[#4F46E5] shadow-primary transition-transform motion-safe:group-hover:scale-[1.03]">
+    <Link
+      to="/"
+      onClick={onClick}
+      className="inline-flex items-center gap-2.5 group focus:outline-none"
+    >
+      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#6366F1] shadow-primary transition-transform motion-safe:group-hover:scale-[1.03]">
         <svg viewBox="0 0 24 24" className="h-4 w-4 text-white" fill="none">
           <path
             d="M6.5 5.5C6.5 4.67 7.17 4 8 4H14.5L18 7.5V18.5C18 19.33 17.33 20 16.5 20H8C7.17 20 6.5 19.33 6.5 18.5V5.5Z"
@@ -24,51 +34,118 @@ export function BrandLogo() {
           />
         </svg>
       </div>
-      <span className="text-[15px] font-semibold tracking-tight text-slate-900">
-        Brief<span className="text-[#2563EB]">Ready</span>
+      <span className="text-[15px] font-semibold tracking-tight text-[#F8FAFC]">
+        Brief<span className="text-indigo-400">Ready</span>
       </span>
     </Link>
   );
 }
 
-export function AppShell({ children }) {
-  const location = useLocation();
-  const isProjects = location.pathname === '/projects';
-  const isNew = location.pathname === '/new';
-
+function SidebarContent({ pathname, onNavigate }) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <BrandLogo />
+    <div className="flex h-full flex-col bg-[#0C1220]">
+      <div className="flex h-16 items-center justify-between border-b border-slate-800/80 px-5">
+        <BrandLogo onClick={onNavigate} />
+        <button
+          type="button"
+          onClick={onNavigate}
+          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-slate-100 lg:hidden"
+          aria-label="Close navigation menu"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
 
-          <nav className="flex items-center gap-2" aria-label="Primary navigation">
+      <nav className="flex-1 space-y-1 p-3" aria-label="Sidebar navigation">
+        {NAV_ITEMS.map((item) => {
+          const Icon = item.icon;
+          const active =
+            item.to === '/'
+              ? pathname === '/'
+              : item.to === '/projects'
+              ? pathname === '/projects' || pathname.startsWith('/projects/')
+              : pathname === item.to;
+
+          return (
             <Link
-              to="/projects"
+              key={item.to}
+              to={item.to}
+              onClick={onNavigate}
               className={cn(
-                'inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors',
-                isProjects
-                  ? 'bg-blue-50 text-[#2563EB]'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                active
+                  ? 'border border-indigo-500/35 bg-indigo-500/15 text-[#F8FAFC]'
+                  : 'border border-transparent text-[#94A3B8] hover:bg-slate-800/70 hover:text-[#F8FAFC]'
               )}
             >
-              <FolderKanban className="h-4 w-4" />
-              <span>Projects</span>
+              <Icon
+                className={cn(
+                  'h-4 w-4 shrink-0',
+                  active ? 'text-indigo-400' : 'text-slate-500'
+                )}
+              />
+              <span>{item.label}</span>
             </Link>
+          );
+        })}
+      </nav>
 
-            {!isNew && (
-              <Link to="/new">
-                <Button size="sm" className="shadow-primary">
-                  <Plus className="h-3.5 w-3.5" />
-                  New project
-                </Button>
-              </Link>
-            )}
-          </nav>
+      <div className="border-t border-slate-800/80 p-4">
+        <p className="text-[11px] leading-relaxed text-slate-500">
+          Keep what the client said separate from what is unknown.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function AppShell({ children }) {
+  const location = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen flex flex-col lg:flex-row text-[#F8FAFC]">
+      {/* Desktop left sidebar */}
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-60 lg:flex-col lg:border-r lg:border-slate-800/80 no-print">
+        <SidebarContent pathname={location.pathname} />
+      </aside>
+
+      {/* Mobile header */}
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-slate-800/80 bg-[#0C1220]/95 px-4 backdrop-blur-md lg:hidden no-print">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="rounded-lg border border-slate-800 bg-[#111827] p-2 text-slate-300 hover:bg-slate-800 hover:text-white"
+            aria-label="Open navigation menu"
+          >
+            <Menu className="h-4 w-4" />
+          </button>
+          <BrandLogo />
         </div>
       </header>
 
-      <main className="flex-1">{children}</main>
+      {/* Mobile slide-over sidebar */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 flex lg:hidden no-print" role="dialog" aria-modal="true">
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-[1px]"
+            onClick={() => setMobileOpen(false)}
+          />
+          <aside className="relative z-10 flex w-64 max-w-[80vw] flex-col border-r border-slate-800 bg-[#0C1220] shadow-modal">
+            <SidebarContent
+              pathname={location.pathname}
+              onNavigate={() => setMobileOpen(false)}
+            />
+          </aside>
+        </div>
+      )}
+
+      {/* Main content */}
+      <main className="flex-1 lg:pl-60 min-w-0 print-reset">{children}</main>
+
+      {/* Persistent floating BriefReady Mentor drawer */}
+      <MentorDrawer />
     </div>
   );
 }
