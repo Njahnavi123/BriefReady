@@ -26,5 +26,11 @@ export const api = {
   create: (data) => call("/api/projects", "POST", { ...data, deadline: data.deadline || null }),
   reply: (id, text) => call(`/api/projects/${id}/reply`, "POST", { text }),
   saveBrief: (id, brief) => call(`/api/projects/${id}/brief`, "PUT", { brief }),
+  versions: (id) => call(`/api/projects/${id}/versions`),
+  restore: (id, vid) => call(`/api/projects/${id}/versions/${vid}/restore`, "POST"),
+  getPlan: (id) => call(`/api/projects/${id}/planner`),
+  makePlan: (id) => call(`/api/projects/${id}/planner`, "POST"),
+  mentor: (message, projectId, history) =>
+    call("/api/mentor/chat", "POST", { message, project_id: projectId || null, history }),
   remove: (id) => call(`/api/projects/${id}`, "DELETE"),
 };
