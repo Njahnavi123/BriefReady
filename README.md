@@ -1,41 +1,90 @@
 # BriefReady
 
-## Folders
-    backend/app/main.py     API routes
-    backend/app/llm.py      LLM call, prompt, retry
-    backend/app/rules.py    quote check, confidence, risk, brief
-    backend/app/db.py       database model
-    backend/app/schemas.py  request and LLM JSON validation
-    backend/tests/          end-to-end test with a fake LLM
-    frontend/               your React (Vite) app goes here
+**From vague client requests to clear project plans.**
+
+Clients often send requests like *"Build a modern ecommerce website ASAP."* BriefReady turns them into an editable project brief, keeping what the client said separate from what is still unknown.
+
+**Live demo:** https://brief-ready-six-ecru.vercel.app/
+
+
+## Features
+
+- **Source-backed extraction:** items are marked Confirmed, Unclear or Missing, with quotes from the request
+- **Vague word and contradiction flags**
+- **Risk and confidence scores** calculated by fixed rules, with risk reasons
+- **Editable brief** with a deliverables checklist, copy and PDF export
+- **Client questions** in priority order, with re-analysis after replies
+- **Version history** with restore
+- **AI architecture planner** (recommendations, not client requirements)
+- **BriefReady Mentor:** a chat assistant that drafts client messages
+
+## How it works
+
+```
+Client request -> LLM extraction -> JSON validation -> Quote check -> Scoring rules -> Editable brief
+```
+
+The language model reads the request. Python code then rejects any item whose quote is not in the text and calculates the scores. A matching quote does not prove the meaning is right, so results should be reviewed.
+
+## Tech stack
+
+| Part | Technology |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS (Vercel) |
+| Backend | FastAPI, SQLAlchemy, Pydantic (Render) |
+| Database | PostgreSQL (Neon), SQLite locally |
+| AI | openai/gpt-oss-120b through the Groq API |
+
+## Project structure
+
+```
+backend/app/
+  main.py      project routes
+  extras.py    version history, planner, Mentor
+  llm.py       AI calls and retry
+  rules.py     quote check, confidence, risk
+  db.py        database model
+backend/tests/ tests with a fake AI
+frontend/src/  React app
+```
 
 ## Run locally
-    cd backend
-    python -m venv .venv
-    source .venv/bin/activate        # Windows: .venv\Scripts\activate
-    pip install -r requirements.txt
-    cp .env.example .env             # fill it in; delete the DATABASE_URL line to use SQLite
-    uvicorn app.main:app --reload    # open http://localhost:8000/docs
-    python -m pytest
 
-LLM_BASE_URL works with any OpenAI-compatible provider. Copy LLM_MODEL from the provider's model list.
+Backend (Windows PowerShell):
 
-## Deploy
-1. Push the repository to GitHub. Never commit .env.
-2. Neon: create a project, copy the connection string. Tables are created on first start.
-3. Render: New > Web Service > your repo.
-   - Root directory: backend
-   - Build: pip install -r requirements.txt
-   - Start: uvicorn app.main:app --host 0.0.0.0 --port $PORT
-   - Health check path: /health
-   - Environment: DATABASE_URL, LLM_BASE_URL, LLM_API_KEY, LLM_MODEL, ALLOWED_ORIGINS, PYTHON_VERSION=3.12.8
-4. Vercel: Add New > Project > your repo.
-   - Root directory: frontend (preset: Vite)
-   - Environment: VITE_API_URL=https://your-service.onrender.com (no trailing slash)
-5. Set ALLOWED_ORIGINS on Render to your exact Vercel URL (no trailing slash) and redeploy.
-6. Test in a private window: create, analyse, edit, reply, refresh, delete.
+```powershell
+cd backend
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+copy .env.example .env
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
 
-Free Render services sleep when idle, so open /health a minute before a demo.
+In `.env`, add your key and model, and remove the `DATABASE_URL` line to use SQLite:
 
-## Disclosures
-AI assistance: Claude (backend code and planning), [others, e.g. Antigravity]. LLM used by the product: [name].
+```
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_API_KEY=your-key
+LLM_MODEL=openai/gpt-oss-120b
+ALLOWED_ORIGINS=http://localhost:5173
+```
+
+Frontend (second terminal):
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Tests: run `python -m pytest` from `backend` after installing `pytest`.
+
+## Privacy and limitations
+
+- Request text is sent to Groq for analysis. Do not paste passwords or sensitive personal data.
+- There is no login. Projects are linked to the browser that created them.
+- Deadline warnings and progress tracking are not built yet.
+
+## AI disclosure
+
+Claude and Antigravity were used to plan and write this project.
