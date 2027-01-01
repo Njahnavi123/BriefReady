@@ -1,6 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
+  Bot,
+  Cpu,
+  History,
   ArrowRight,
   FileEdit,
   FileSearch,
@@ -92,13 +95,25 @@ const STEPS = [
   },
 ];
 
+const HIGHLIGHTS = [
+  { icon: Cpu, title: 'AI Architecture Planner', where: 'Project → Planner tab',
+    text: 'Suggested tech stack, modules with priorities, phased timeline and technical risks.',
+    tone: 'border-indigo-500/40 bg-indigo-500/10 text-indigo-300' },
+  { icon: History, title: 'Version History', where: 'Project → Version history tab',
+    text: 'See what changed after each edit or client reply, and restore an older brief.',
+    tone: 'border-teal-500/40 bg-teal-500/10 text-teal-300' },
+  { icon: Bot, title: 'BriefReady Mentor', where: 'Button at bottom right',
+    text: 'Ask about your projects and get client questions drafted, ready to copy.',
+    tone: 'border-sky-500/40 bg-sky-500/10 text-sky-300' },
+];
+
 export default function LandingPage() {
   return (
     <div>
       {/* Hero with subtle midnight indigo glow */}
       <section className="relative overflow-hidden border-b border-slate-800/80 bg-hero-glow">
         <div className="bg-subtle-grid">
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
             <div className="flex justify-center text-center">
               <div className="flex max-w-3xl flex-col items-center">
                 <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-[#111827]/90 px-3 py-1 text-xs font-medium text-slate-200">
@@ -146,6 +161,29 @@ export default function LandingPage() {
 
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Highlighted project features */}
+      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
+        <h2 className="text-center text-2xl font-semibold text-[#F8FAFC]">
+          More inside every project
+        </h2>
+        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {HIGHLIGHTS.map(({ icon: Icon, title, text, where, tone }) => (
+            <Link key={title} to="/projects" className="block">
+              <Card className="h-full p-6 transition-shadow hover:shadow-card-hover">
+                <div className={`inline-flex rounded-xl border p-3 ${tone}`}>
+                  <Icon className="h-6 w-6" />
+                </div>
+                <h3 className="mt-4 text-lg font-semibold text-[#F8FAFC]">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">{text}</p>
+                <p className={`mt-4 inline-block rounded-full border px-3 py-1 text-xs font-medium ${tone}`}>
+                  {where}
+                </p>
+              </Card>
+            </Link>
+          ))}
         </div>
       </section>
 
