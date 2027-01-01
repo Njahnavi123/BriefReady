@@ -4,7 +4,8 @@ import { toast } from 'sonner';
 import { ArrowLeft, Loader2, Sparkles } from 'lucide-react';
 import { api } from '@/lib/api';
 import { Button, Card, Input, Label, Textarea } from '@/components/ui/primitives';
-import { AnalyzingBanner, ErrorBanner } from '@/components/StatusViews';
+import { LiveAnalysis } from '@/components/LiveAnalysis';
+import { ErrorBanner } from '@/components/StatusViews';
 import { cn, DEMO_REQUEST } from '@/lib/utils';
 
 const NAME_MAX = 120;
@@ -23,6 +24,7 @@ export default function NewProjectPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [touched, setTouched] = useState(false);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
     if (location.state?.request_text) {
@@ -67,6 +69,7 @@ export default function NewProjectPage() {
 
     if (!isValid) return;
 
+    setDone(false);
     setSubmitting(true);
     try {
       const created = await api.create({
@@ -75,6 +78,8 @@ export default function NewProjectPage() {
         deadline: deadline || null,
         request_text: trimmedReq,
       });
+      setDone(true);
+      await new Promise((resolve) => setTimeout(resolve, 700));
       toast.success('Analysis complete');
       navigate(`/projects/${created.id}`);
     } catch (err) {
@@ -105,7 +110,7 @@ export default function NewProjectPage() {
 
       {submitting && (
         <div className="mt-6">
-          <AnalyzingBanner />
+          <LiveAnalysis done={done} />
         </div>
       )}
 

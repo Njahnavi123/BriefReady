@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FolderKanban, Home, Menu, PlusCircle, X } from 'lucide-react';
+import { FolderKanban, Home, Menu, PanelLeftClose, PanelLeftOpen, Plus, PlusCircle, X } from 'lucide-react';
 import { MentorDrawer } from '@/components/MentorDrawer';
 import { cn } from '@/lib/utils';
 
@@ -43,7 +43,7 @@ export function BrandLogo({ onClick }) {
 
 function SidebarContent({ pathname, onNavigate }) {
   return (
-    <div className="flex h-full flex-col bg-[#0C1220]">
+    <div className="flex h-full flex-col bg-[#071921]">
       <div className="flex h-16 items-center justify-between border-b border-slate-800/80 px-5">
         <BrandLogo onClick={onNavigate} />
         <button
@@ -102,16 +102,50 @@ function SidebarContent({ pathname, onNavigate }) {
 export function AppShell({ children }) {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const isLanding = location.pathname === '/';
+
+  if (isLanding) {
+    return (
+      <div className="min-h-screen text-[#F8FAFC]">
+        <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#071921]/95 no-print">
+          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+            <BrandLogo />
+            <nav className="flex items-center gap-2 sm:gap-4">
+              <Link to="/projects" className="text-sm font-medium text-[#9DBBC0] hover:text-[#22D3EE]">
+                Projects
+              </Link>
+              <Link to="/new" className="inline-flex items-center gap-1.5 rounded-lg bg-[#22D3EE] px-3 py-2 text-sm font-semibold text-[#071921] hover:bg-[#67E8F9]">
+                <Plus className="h-4 w-4" />
+                New project
+              </Link>
+            </nav>
+          </div>
+        </header>
+        <main>{children}</main>
+        <MentorDrawer />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row text-[#F8FAFC]">
       {/* Desktop left sidebar */}
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-60 lg:flex-col lg:border-r lg:border-slate-800/80 no-print">
+      <aside className={cn('hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex-col lg:border-r lg:border-slate-800/80 no-print', collapsed ? 'lg:hidden' : 'lg:flex lg:w-60')}>
         <SidebarContent pathname={location.pathname} />
       </aside>
 
+      <button
+        type="button"
+        onClick={() => setCollapsed(!collapsed)}
+        className={cn('fixed top-4 z-40 hidden rounded-lg border border-slate-700 bg-[#071921] p-2 text-[#22D3EE] lg:block no-print', collapsed ? 'left-3' : 'left-[13.75rem]')}
+        aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+      >
+        {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+      </button>
+
       {/* Mobile header */}
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-slate-800/80 bg-[#0C1220]/95 px-4 backdrop-blur-md lg:hidden no-print">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-slate-800/80 bg-[#071921]/95 px-4 backdrop-blur-md lg:hidden no-print">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -132,7 +166,7 @@ export function AppShell({ children }) {
             className="fixed inset-0 bg-black/60 backdrop-blur-[1px]"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 flex w-64 max-w-[80vw] flex-col border-r border-slate-800 bg-[#0C1220] shadow-modal">
+          <aside className="relative z-10 flex w-64 max-w-[80vw] flex-col border-r border-slate-800 bg-[#071921] shadow-modal">
             <SidebarContent
               pathname={location.pathname}
               onNavigate={() => setMobileOpen(false)}
@@ -142,7 +176,7 @@ export function AppShell({ children }) {
       )}
 
       {/* Main content */}
-      <main className="flex-1 lg:pl-60 min-w-0 print-reset">{children}</main>
+      <main className={cn('flex-1 min-w-0 print-reset', collapsed ? 'lg:pl-14' : 'lg:pl-60')}>{children}</main>
 
       {/* Persistent floating BriefReady Mentor drawer */}
       <MentorDrawer />

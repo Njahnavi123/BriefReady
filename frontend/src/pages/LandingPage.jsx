@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Bot,
@@ -95,27 +95,184 @@ const STEPS = [
   },
 ];
 
-const HIGHLIGHTS = [
-  { icon: Cpu, title: 'AI Architecture Planner', where: 'Project → Planner tab',
-    text: 'Suggested tech stack, modules with priorities, phased timeline and technical risks.',
-    tone: 'border-indigo-500/40 bg-indigo-500/10 text-indigo-300' },
-  { icon: History, title: 'Version History', where: 'Project → Version history tab',
-    text: 'See what changed after each edit or client reply, and restore an older brief.',
-    tone: 'border-teal-500/40 bg-teal-500/10 text-teal-300' },
-  { icon: Bot, title: 'BriefReady Mentor', where: 'Button at bottom right',
-    text: 'Ask about your projects and get client questions drafted, ready to copy.',
-    tone: 'border-sky-500/40 bg-sky-500/10 text-sky-300' },
+const TABS = [
+  { label: 'Raw → Structured Brief', icon: FileEdit },
+  { label: 'AI Architecture Planner', icon: Cpu },
+  { label: 'Mentor & Version Diff', icon: History },
 ];
+
+const SAMPLES = {
+  before: {
+    score: 25,
+    message: 'Build a modern online store ASAP with easy payments.',
+    rows: [['Deliverable', 'Online store', 'Confirmed'], ['Design', '“modern”', 'Unclear'],
+      ['Timeline', '“ASAP”', 'Unclear'], ['Features', '“easy payments”', 'Unclear'], ['Budget', 'To Be Confirmed', 'Missing']],
+  },
+  after: {
+    score: 85,
+    message: 'After the client answers the follow-up questions',
+    rows: [['Deliverable', 'Online store', 'Confirmed'], ['Design', 'Matches the reference site shared', 'Confirmed'],
+      ['Timeline', 'Launch on 15 March', 'Confirmed'], ['Features', 'Catalogue, cart, UPI and cards', 'Confirmed'], ['Budget', '₹60,000', 'Confirmed']],
+  },
+};
+
+const TONES = { Confirmed: 'success', Unclear: 'warning', Missing: 'danger' };
+
+function ProductPreview() {
+  const [tab, setTab] = useState(0);
+  const [stage, setStage] = useState('before');
+  const sample = SAMPLES[stage];
+  const box = 'rounded-xl border border-slate-800 bg-[#071921] p-4';
+
+  return (
+    <div className="mt-12 w-full overflow-hidden rounded-2xl border border-[#22D3EE]/30 bg-[#0C252C] text-left transition-shadow hover:shadow-[0_0_40px_-12px_#22D3EE]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-5 py-3">
+        <h2 className="text-lg font-semibold">See BriefReady in Action</h2>
+        <span className="text-xs text-[#9DBBC0]">Illustrative example</span>
+      </div>
+      <div role="tablist" className="flex flex-wrap gap-2 px-5 pt-4">
+        {TABS.map(({ label, icon: Icon }, i) => (
+          <button key={label} type="button" role="tab" aria-selected={tab === i} onClick={() => setTab(i)}
+            className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${tab === i ? 'bg-[#22D3EE] text-[#071921]' : 'text-[#9DBBC0] hover:text-[#22D3EE]'}`}>
+            <Icon className="h-4 w-4" />
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div className="p-5">
+        {tab === 0 && (
+          <>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex gap-2">
+                {[['before', 'First message'], ['after', 'After clarification']].map(([key, label]) => (
+                  <button key={key} type="button" aria-pressed={stage === key} onClick={() => setStage(key)}
+                    className={`rounded-full border px-3 py-1 text-xs font-medium ${stage === key ? 'border-[#22D3EE] text-[#22D3EE]' : 'border-slate-700 text-[#9DBBC0]'}`}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <p className="text-sm text-[#9DBBC0]">
+                Confidence <span className="text-3xl font-bold text-[#22D3EE]">{sample.score}%</span>
+              </p>
+            </div>
+            <p className={`${box} mt-3 text-sm`}>{sample.message}</p>
+            <ul className="mt-3 divide-y divide-slate-800">
+              {sample.rows.map(([field, value, status]) => (
+                <li key={field} className="grid grid-cols-[6rem_1fr_auto] items-center gap-3 py-2 text-sm">
+                  <span className="text-[#9DBBC0]">{field}</span>
+                  <span>{value}</span>
+                  <Badge variant={TONES[status]}>{status}</Badge>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {tab === 1 && (
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[['Suggested stack', 'React, FastAPI, PostgreSQL'], ['Core modules', 'Catalogue (High), Checkout (High), Admin (Medium)'], ['Phases', 'Design, Build, Test, Launch']].map(([title, text]) => (
+              <div key={title} className={box}>
+                <h3 className="text-sm font-semibold text-[#22D3EE]">{title}</h3>
+                <p className="mt-2 text-sm text-[#9DBBC0]">{text}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        {tab === 2 && (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className={box}>
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-[#22D3EE]"><Bot className="h-4 w-4" />Mentor draft</h3>
+              <p className="mt-2 text-sm text-[#9DBBC0]">“Could you confirm your launch date, budget and preferred payment methods?”</p>
+            </div>
+            <div className={box}>
+              <h3 className="text-sm font-semibold text-[#22D3EE]">Version 1 → Version 2</h3>
+              <p className="mt-2 text-sm text-emerald-300">+ Added: budget</p>
+              <p className="text-sm text-amber-300">~ Changed: timeline</p>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const FX = `
+.br-stage{perspective:900px}
+.br-prism{position:relative;width:0;height:0;transform-style:preserve-3d;animation:br-spin 16s linear infinite}
+.br-face{position:absolute;left:-70px;top:-105px;width:140px;height:210px;border:1.5px solid;transform-style:preserve-3d}
+.br-float{animation:br-float 5s ease-in-out infinite}
+.br-beam{stroke-dasharray:8 8;animation:br-dash 1s linear infinite;filter:drop-shadow(0 0 4px #22D3EE)}
+@keyframes br-spin{from{transform:rotateX(-14deg) rotateY(0)}to{transform:rotateX(-14deg) rotateY(360deg)}}
+@keyframes br-float{50%{transform:translateY(-10px)}}
+@keyframes br-dash{to{stroke-dashoffset:-16}}
+@media (prefers-reduced-motion:reduce){.br-prism,.br-float,.br-beam{animation:none}.br-prism{transform:rotateX(-14deg) rotateY(30deg)}}
+`;
+
+function Prism() {
+  return (
+    <div className="br-stage relative flex h-[340px] items-center justify-center" aria-hidden="true">
+      <div className="br-prism">
+        {[0, 60, 120, 180, 240, 300].map((deg, i) => {
+          const color = i % 2 ? '#14B8A6' : '#22D3EE';
+          return (
+            <div key={deg} className="br-face" style={{ transform: `rotateY(${deg}deg) translateZ(121px)`,
+              borderColor: color, background: `${color}14`, boxShadow: `0 0 24px ${color}40 inset` }}>
+              <svg viewBox="0 0 140 210" className="h-full w-full" fill="none" stroke={color} strokeOpacity="0.5">
+                <path d="M0 0L140 105L0 210M140 0L0 105L140 210" />
+              </svg>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+const PILLS = [
+  ['✓ Verbatim Quote Guard', 'left-0 top-6', '0s'],
+  ['⚡ Deterministic Risk Engine', 'right-0 top-1/2', '1.2s'],
+  ['Unquoted claims rejected', 'bottom-4 left-6', '2.4s'],
+];
+
+const PIPELINE = [
+  { icon: MessageSquareQuote, title: 'Raw Client Request', text: 'Unstructured email or chat' },
+  { icon: ScanSearch, title: 'Confidence Score Calculator', text: 'Scores clarity, quote evidence, and project risk' },
+  { icon: Gauge, title: 'Brief & Risk Score', text: 'Confirmed, Unclear and Missing' },
+];
+
+function Pipeline() {
+  return (
+    <div className="mt-8 flex flex-col items-stretch gap-2 rounded-2xl border border-[#22D3EE]/30 bg-[#0C252C] p-5 text-left md:flex-row md:items-center">
+      {PIPELINE.map(({ icon: Icon, title, text }, i) => (
+        <React.Fragment key={title}>
+          {i > 0 && (
+            <svg viewBox="0 0 80 8" className="mx-auto h-2 w-20 shrink-0 rotate-90 md:rotate-0" aria-hidden="true">
+              <line x1="0" y1="4" x2="80" y2="4" stroke="#22D3EE" strokeWidth="2" className="br-beam" />
+            </svg>
+          )}
+          <div className="flex flex-1 items-center gap-3 rounded-xl border border-slate-800 bg-[#071921] p-4">
+            <Icon className="h-6 w-6 shrink-0 text-[#22D3EE]" />
+            <div>
+              <h3 className="text-sm font-semibold">{title}</h3>
+              <p className="text-xs text-[#9DBBC0]">{text}</p>
+            </div>
+          </div>
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
 
 export default function LandingPage() {
   return (
     <div>
+      <style>{FX}</style>
       {/* Hero with subtle midnight indigo glow */}
       <section className="relative overflow-hidden border-b border-slate-800/80 bg-hero-glow">
         <div className="bg-subtle-grid">
           <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-            <div className="flex justify-center text-center">
-              <div className="flex max-w-3xl flex-col items-center">
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              <div className="flex flex-col items-start text-left lg:col-span-7">
                 <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-[#0C252C]/90 px-3 py-1 text-xs font-medium text-slate-200">
                   <span className="h-2 w-2 rounded-full bg-teal-400" />
                   Requirement analysis &amp; brief builder
@@ -134,7 +291,7 @@ export default function LandingPage() {
                   is unclear or missing.
                 </p>
 
-                <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:flex-row sm:items-center">
+                <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:items-center">
                   <Link to="/new" className="w-full sm:w-auto">
                     <Button size="lg" className="w-full sm:w-auto">
                       <Plus className="h-4 w-4" />
@@ -159,31 +316,19 @@ export default function LandingPage() {
                 </div>
               </div>
 
+              <div className="relative overflow-hidden lg:col-span-5">
+                <Prism />
+                {PILLS.map(([label, position, delay]) => (
+                  <span key={label} style={{ animationDelay: delay }}
+                    className={`br-float absolute ${position} rounded-full border border-[#22D3EE]/40 bg-[#071921]/85 px-3 py-1.5 text-xs font-medium text-[#F8FAFC] shadow-[0_0_20px_-6px_#22D3EE]`}>
+                    {label}
+                  </span>
+                ))}
+              </div>
             </div>
+            <Pipeline />
+            <ProductPreview />
           </div>
-        </div>
-      </section>
-
-      {/* Highlighted project features */}
-      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
-        <h2 className="text-center text-2xl font-semibold text-[#F8FAFC]">
-          More inside every project
-        </h2>
-        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {HIGHLIGHTS.map(({ icon: Icon, title, text, where, tone }) => (
-            <Link key={title} to="/projects" className="block">
-              <Card className="h-full p-6 transition-shadow hover:shadow-card-hover">
-                <div className={`inline-flex rounded-xl border p-3 ${tone}`}>
-                  <Icon className="h-6 w-6" />
-                </div>
-                <h3 className="mt-4 text-lg font-semibold text-[#F8FAFC]">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#9DBBC0]">{text}</p>
-                <p className={`mt-4 inline-block rounded-full border px-3 py-1 text-xs font-medium ${tone}`}>
-                  {where}
-                </p>
-              </Card>
-            </Link>
-          ))}
         </div>
       </section>
 
@@ -247,11 +392,9 @@ export default function LandingPage() {
             {STEPS.map((step) => (
               <Card
                 key={step.number}
-                className={`border-t-4 p-6 transition-shadow hover:shadow-card-hover ${step.borderAccent}`}
+                className="p-6 transition-shadow hover:border-[#22D3EE]/60 hover:shadow-[0_0_32px_-12px_#22D3EE]"
               >
-                <span
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold tabular-nums ${step.badgeClass}`}
-                >
+                <span className="block font-serif text-7xl font-light italic leading-none text-[#22D3EE] tabular-nums">
                   {step.number}
                 </span>
                 <h3 className="mt-4 text-[15px] font-semibold text-[#F8FAFC]">
